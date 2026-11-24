@@ -1,0 +1,105 @@
+# Copie ce fichier en « config.toml », puis adapte-le.
+# config.toml reste sur ton PC : il n'est jamais envoyé sur Git.
+
+[candidat]
+prenom = "Prénom"
+nom = "Nom"
+email = "ton.email@exemple.com"
+telephone = "06 00 00 00 00"
+cv = "CV.pdf"                      # chemin vers ton CV en PDF
+
+[recherche]
+mots_cles = [
+  "administrateur systèmes et réseaux",
+  "administrateur microsoft 365",
+  "administrateur système azure",
+]
+lieu = "Île-de-France"
+rayon_km = 20
+contrats = ["CDI"]                 # CDI, CDD, interim, freelance…
+anciennete = "semaine"             # jour | semaine | mois | tout
+pages_max = 3                      # pages de résultats lues par mot-clé
+sites = ["hellowork", "indeed"]
+
+[salaire]
+# Fourchette en euros bruts par an. Mets 0 pour ne pas fixer de limite.
+minimum_annuel = 38000
+maximum_annuel = 0
+accepter_sans_salaire = true       # garder les annonces qui ne donnent pas de salaire
+
+[preferences]
+score_minimum = 50                 # sur 100 : 40 points pour l'intitulé, 60 pour les compétences
+experience_max_ans = 5             # écarte les annonces qui exigent plus d'années. 0 = désactivé
+
+# L'intitulé rapporte 40 points s'il contient tous les mots d'une de ces lignes
+# (début de mot suffisant : « system » reconnaît « Systèmes »).
+titres = [
+  "administrateur system",
+  "administrateur reseau",
+  "administrateur infrastructure",
+  "administrateur 365",
+  "administrateur m365",
+  "administrateur office",
+  "administrateur azure",
+  "administrateur cloud",
+  "administrateur windows",
+  "ingenieur system",
+  "ingenieur infrastructure",
+  "technicien system reseau",
+]
+
+# Si la liste n'est pas vide, l'annonce doit citer au moins un de ces termes.
+# Exemple : indispensables = ["azure ad|entra id", "microsoft 365|office 365|m365"]
+indispensables = []
+
+# Points par compétence citée dans l'annonce. « a|b » = synonymes.
+# Monte le chiffre pour ce que tu veux en priorité.
+[preferences.competences]
+"azure ad|entra id|entra|azure active directory" = 15
+"microsoft 365|office 365|m365|o365" = 15
+"intune|endpoint manager" = 8
+"exchange|exchange online" = 6
+"sharepoint" = 4
+"teams" = 3
+"defender" = 5
+"azure" = 8
+"active directory" = 8
+"windows server" = 8
+"powershell" = 6
+"linux|debian|ubuntu" = 5
+"vmware|vsphere|esxi|hyper-v" = 6
+"firewall|pare-feu|stormshield|fortinet|fortigate|palo alto|pfsense" = 6
+"cisco|switch|vlan" = 4
+"zabbix|supervision|centreon|nagios" = 5
+"wazuh|siem|splunk|elk|opensearch" = 5
+"docker" = 3
+"python" = 2
+"cybersecurite|securite informatique" = 4
+
+[preferences.exclusions]
+titre = ["stage", "stagiaire", "alternance", "alternant", "apprenti", "freelance", "senior", "expert", "architecte", "directeur", "formateur", "commercial"]
+partout = ["habilitation secret défense"]
+entreprises = []
+
+[candidature]
+# simulation   : remplit le formulaire sans rien envoyer (pour vérifier)
+# confirmation : te demande « Envoyer ? » avant chaque candidature (conseillé)
+# auto         : envoie sans demander
+mode = "confirmation"
+max_par_session = 10
+pause_min_s = 20                   # attente entre deux candidatures
+pause_max_s = 60
+# {poste} et {entreprise} sont remplacés automatiquement.
+message = """
+Bonjour,
+
+Diplômé d'un Mastère Expert en architectures sécurisées des systèmes d'information, je viens de terminer trois ans d'alternance comme administrateur systèmes et réseaux. J'y ai administré Microsoft 365 (Azure AD, Teams, Defender, SharePoint), géré les incidents du niveau 1 au niveau 3 et mené des projets d'infrastructure (supervision, Windows Server).
+
+Votre offre « {poste} » correspond à ce que je recherche et je serais ravi d'en discuter avec vous. Je suis disponible immédiatement.
+
+Cordialement,
+"""
+
+[navigateur]
+canal = "chrome"                   # chrome | msedge | chromium
+profil = "profil_navigateur"       # dossier où restent tes sessions

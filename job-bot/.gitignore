@@ -1,0 +1,6 @@
+config.toml
+candidatures.db
+offres.csv
+profil_navigateur/
+*.pdf
+__pycache__/
