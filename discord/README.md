@@ -39,4 +39,22 @@ DISCORD_TOKEN="le_token" python3 discord/setup_robrun_server.py
 Si le bot est présent sur plusieurs serveurs, ajouter `GUILD_ID="..."`.
 
 Le script est idempotent : on peut le relancer, il met à jour sans dupliquer ni supprimer.
-Une fois terminé, le bot peut être retiré du serveur.
+Le script donne aussi le rôle Membre à tous les humains déjà présents
+(nécessite « Server Members Intent » activé dans l'onglet Bot du Developer Portal).
+
+## Rôle Membre automatique à l'arrivée
+
+Discord ne le fait pas nativement : il faut un bot allumé en permanence.
+
+- **Option simple** : un bot public gratuit avec une fonction « Autorole »
+  (Dyno, Carl-bot, MEE6...) configuré pour donner `Membre` à l'arrivée.
+- **Option maison** : `autorole_bot.py` (voir l'en-tête du fichier), à faire
+  tourner sur une machine toujours allumée :
+
+```bash
+pip install -U discord.py
+DISCORD_TOKEN="le_token" python3 discord/autorole_bot.py
+```
+
+Dans les deux cas, relancer `setup_robrun_server.py` rattrape les membres
+arrivés pendant que le bot était éteint.

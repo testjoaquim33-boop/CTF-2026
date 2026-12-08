@@ -302,6 +302,31 @@ def give_admin_to_owner(gid, roles):
     return guild
 
 
+def give_membre_to_everyone(gid, roles):
+    """Donne le rôle Membre à tous les humains qui ne l'ont pas encore."""
+    rid = roles["Membre"]["id"]
+    after, given = "0", 0
+    while True:
+        try:
+            page = api("GET", f"/guilds/{gid}/members?limit=1000&after={after}")
+        except SystemExit:
+            log("[membre] ⚠ liste des membres inaccessible : active « Server Members Intent » dans "
+                "l'onglet Bot du Developer Portal, puis relance le script.")
+            return
+        if not page:
+            break
+        for m in page:
+            if m["user"].get("bot") or rid in m["roles"]:
+                continue
+            api("PUT", f"/guilds/{gid}/members/{m['user']['id']}/roles/{rid}")
+            given += 1
+            log(f"[membre] Membre attribué à {m['user']['username']}")
+        after = page[-1]["user"]["id"]
+        if len(page) < 1000:
+            break
+    log(f"[membre] {given} membre(s) ont reçu le rôle Membre")
+
+
 def main():
     if not TOKEN:
         raise SystemExit("Définis la variable d'environnement DISCORD_TOKEN.")
@@ -316,6 +341,7 @@ def main():
     restrict_everyone(gid)
     ensure_channels(gid, roles)
     give_admin_to_owner(gid, roles)
+    give_membre_to_everyone(gid, roles)
     log("\nTerminé ✅  Le serveur RobRun est configuré.")
 
 
