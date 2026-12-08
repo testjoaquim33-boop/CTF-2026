@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""
+Configure un serveur Discord "RobRun" : rôles + catégories + salons vocaux.
+
+Pré-requis (une seule fois, par le propriétaire du serveur) :
+  1. Créer le serveur Discord (vide) depuis l'application Discord.
+  2. Aller sur https://discord.com/developers/applications -> New Application
+     -> onglet "Bot" -> "Reset Token" (copier le token).
+  3. Onglet "OAuth2" -> URL Generator -> cocher scope "bot" et permission
+     "Administrator" -> ouvrir l'URL générée et inviter le bot sur le serveur.
+  4. Lancer :  DISCORD_TOKEN="<token>" python3 setup_robrun_server.py
+     (si le bot est sur plusieurs serveurs : ajouter GUILD_ID="<id>")
+
+Le script est idempotent : relancé, il ne recrée pas ce qui existe déjà
+(comparaison par nom) et ne supprime rien.
+"""
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+
+API = "https://discord.com/api/v10"
+TOKEN = os.environ.get("DISCORD_TOKEN", "").strip()
+GUILD_ID = os.environ.get("GUILD_ID", "").strip()
+
+# --------------------------------------------------------------------------
+# Permissions Discord (bitfield) — https://discord.com/developers/docs/topics/permissions
+# --------------------------------------------------------------------------
+P = {
+    "CREATE_INSTANT_INVITE": 1 << 0,
+    "ADMINISTRATOR": 1 << 3,
+    "ADD_REACTIONS": 1 << 6,
+    "STREAM": 1 << 9,
+    "VIEW_CHANNEL": 1 << 10,
+    "SEND_MESSAGES": 1 << 11,
+    "EMBED_LINKS": 1 << 14,
+    "ATTACH_FILES": 1 << 15,
+    "READ_MESSAGE_HISTORY": 1 << 16,
+    "USE_EXTERNAL_EMOJIS": 1 << 18,
+    "CONNECT": 1 << 20,
+    "SPEAK": 1 << 21,
+    "MUTE_MEMBERS": 1 << 22,
+    "DEAFEN_MEMBERS": 1 << 23,
+    "MOVE_MEMBERS": 1 << 24,
+    "USE_VAD": 1 << 25,
+    "CHANGE_NICKNAME": 1 << 26,
+    "USE_APPLICATION_COMMANDS": 1 << 31,
+    "SEND_MESSAGES_IN_THREADS": 1 << 38,
+    "USE_SOUNDBOARD": 1 << 42,
+}
+
+
+def bits(*names):
+    v = 0
+    for n in names:
+        v |= P[n]
+    return v
+
+
+# Permissions de base : voir / écrire / rejoindre / parler, sans déplacer.
+BASE_PERMS = bits(
+    "CREATE_INSTANT_INVITE", "ADD_REACTIONS", "STREAM", "VIEW_CHANNEL",
+    "SEND_MESSAGES", "EMBED_LINKS", "ATTACH_FILES", "READ_MESSAGE_HISTORY",
+    "USE_EXTERNAL_EMOJIS", "CONNECT", "SPEAK", "USE_VAD", "CHANGE_NICKNAME",
+    "USE_APPLICATION_COMMANDS", "SEND_MESSAGES_IN_THREADS", "USE_SOUNDBOARD",
+)
+# "Cheat" = base + déplacer les membres entre salons vocaux (+ mute/deafen).
+CHEAT_PERMS = BASE_PERMS | bits("MOVE_MEMBERS", "MUTE_MEMBERS", "DEAFEN_MEMBERS")
+
+# --------------------------------------------------------------------------
+# Plan du serveur (modifiable)
+# --------------------------------------------------------------------------
+ROLES = [
+    # (nom, permissions, couleur hex, hoist = affiché séparément, mentionnable)
+    ("Admin",  bits("ADMINISTRATOR"), 0xE74C3C, True,  True),
+    ("Cheat",  CHEAT_PERMS,           0x9B59B6, True,  True),
+    ("Membre", BASE_PERMS,            0x3498DB, False, False),
+]
+
+TRIO_COUNT = 5    # salons vocaux limités à 3
+SQUAD_COUNT = 3   # salons vocaux limités à 6
+RAID_COUNT = 2    # salons vocaux limités à 12
+
+# Chaque catégorie : nom, liste de salons (type, nom, options), overwrites
+CATEGORIES = [
+    {
+        "name": "📢 INFOS",
+        "channels": [
+            ("text", "annonces", {"topic": "Annonces officielles du serveur RobRun"}),
+            ("text", "règles", {"topic": "Règles du serveur — à lire avant de jouer"}),
+        ],
+        # Lecture seule pour tout le monde, écriture pour les Admins.
+        "overwrites": {"everyone_deny": bits("SEND_MESSAGES", "SEND_MESSAGES_IN_THREADS", "ADD_REACTIONS"),
+                       "allow_roles": {"Admin": bits("SEND_MESSAGES", "ADD_REACTIONS")}},
+    },
+    {
+        "name": "💬 GÉNÉRAL",
+        "channels": [
+            ("text", "général", {"topic": "Discussion générale"}),
+            ("text", "recherche-équipe", {"topic": "Cherche des coéquipiers pour RobRun (3 / 6 / 12)"}),
+            ("text", "clips-et-screens", {"topic": "Vos meilleurs moments RobRun"}),
+            ("voice", "🔊 Lobby", {"user_limit": 0}),
+        ],
+    },
+    {
+        "name": "🎮 ROBRUN — TRIO (3)",
+        "channels": [("voice", f"Trio {i}", {"user_limit": 3}) for i in range(1, TRIO_COUNT + 1)],
+    },
+    {
+        "name": "🎮 ROBRUN — SQUAD (6)",
+        "channels": [("voice", f"Squad {i}", {"user_limit": 6}) for i in range(1, SQUAD_COUNT + 1)],
+    },
+    {
+        "name": "🎮 ROBRUN — RAID (12)",
+        "channels": [("voice", f"Raid {i}", {"user_limit": 12}) for i in range(1, RAID_COUNT + 1)],
+    },
+    {
+        "name": "🛠️ STAFF",
+        "channels": [
+            ("text", "staff", {"topic": "Salon réservé aux Admins et Cheat"}),
+            ("voice", "🔊 Staff", {"user_limit": 0}),
+        ],
+        # Invisible pour tout le monde sauf Admin et Cheat.
+        "overwrites": {"everyone_deny": bits("VIEW_CHANNEL"),
+                       "allow_roles": {"Admin": bits("VIEW_CHANNEL"), "Cheat": bits("VIEW_CHANNEL")}},
+    },
+]
+
+CHANNEL_TYPE = {"text": 0, "voice": 2, "category": 4}
+
+# --------------------------------------------------------------------------
+# Client HTTP minimal avec gestion du rate-limit
+# --------------------------------------------------------------------------
+
+
+def api(method, path, body=None):
+    url = API + path
+    data = json.dumps(body).encode() if body is not None else None
+    for _attempt in range(8):
+        req = urllib.request.Request(url, data=data, method=method)
+        req.add_header("Authorization", f"Bot {TOKEN}")
+        req.add_header("User-Agent", "DiscordBot (robrun-setup, 1.0)")
+        if data is not None:
+            req.add_header("Content-Type", "application/json")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read()
+                return json.loads(raw) if raw else None
+        except urllib.error.HTTPError as e:
+            payload = e.read().decode(errors="replace")
+            if e.code == 429:
+                try:
+                    wait = float(json.loads(payload).get("retry_after", 1.0))
+                except Exception:
+                    wait = 1.5
+                print(f"  ... rate limit, pause {wait:.1f}s")
+                time.sleep(wait + 0.2)
+                continue
+            raise SystemExit(f"Erreur API {e.code} sur {method} {path}: {payload}")
+    raise SystemExit("Trop de tentatives (rate limit).")
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+# --------------------------------------------------------------------------
+# Étapes
+# --------------------------------------------------------------------------
+
+
+def pick_guild():
+    if GUILD_ID:
+        return GUILD_ID
+    guilds = api("GET", "/users/@me/guilds")
+    if not guilds:
+        raise SystemExit("Le bot n'est sur aucun serveur : invite-le d'abord (OAuth2 -> bot + Administrator).")
+    if len(guilds) > 1:
+        log("Le bot est sur plusieurs serveurs, précise GUILD_ID parmi :")
+        for g in guilds:
+            log(f"  {g['id']}  {g['name']}")
+        raise SystemExit(1)
+    return guilds[0]["id"]
+
+
+def ensure_roles(gid, existing_roles):
+    by_name = {r["name"]: r for r in existing_roles}
+    roles = {}
+    for name, perms, color, hoist, mentionable in ROLES:
+        body = {"name": name, "permissions": str(perms), "color": color,
+                "hoist": hoist, "mentionable": mentionable}
+        if name in by_name:
+            roles[name] = api("PATCH", f"/guilds/{gid}/roles/{by_name[name]['id']}", body)
+            log(f"[rôle] {name:7} mis à jour")
+        else:
+            roles[name] = api("POST", f"/guilds/{gid}/roles", body)
+            log(f"[rôle] {name:7} créé")
+    # Hiérarchie : Admin > Cheat > Membre > @everyone (positions décroissantes).
+    n = len(ROLES)
+    positions = [{"id": roles[name]["id"], "position": n - i} for i, (name, *_rest) in enumerate(ROLES)]
+    api("PATCH", f"/guilds/{gid}/roles", positions)
+    log("[rôle] hiérarchie Admin > Cheat > Membre appliquée")
+    return roles
+
+
+def restrict_everyone(gid):
+    # @everyone = permissions de base, donc jamais "déplacer les membres".
+    api("PATCH", f"/guilds/{gid}/roles/{gid}", {"permissions": str(BASE_PERMS)})
+    log("[rôle] @everyone limité aux permissions de base")
+
+
+def build_overwrites(gid, roles, spec):
+    if not spec:
+        return []
+    ows = [{"id": gid, "type": 0, "allow": "0", "deny": str(spec.get("everyone_deny", 0))}]
+    for rname, allow in spec.get("allow_roles", {}).items():
+        ows.append({"id": roles[rname]["id"], "type": 0, "allow": str(allow), "deny": "0"})
+    return ows
+
+
+def ensure_channels(gid, roles):
+    existing = api("GET", f"/guilds/{gid}/channels")
+    cats = {c["name"]: c for c in existing if c["type"] == 4}
+    chans = {(c.get("parent_id"), c["name"]): c for c in existing if c["type"] != 4}
+
+    for pos, cat in enumerate(CATEGORIES):
+        ows = build_overwrites(gid, roles, cat.get("overwrites"))
+        if cat["name"] in cats:
+            category = cats[cat["name"]]
+            api("PATCH", f"/channels/{category['id']}", {"position": pos, "permission_overwrites": ows})
+            log(f"[catégorie] {cat['name']} existante")
+        else:
+            category = api("POST", f"/guilds/{gid}/channels",
+                           {"name": cat["name"], "type": 4, "position": pos, "permission_overwrites": ows})
+            log(f"[catégorie] {cat['name']} créée")
+
+        for kind, name, opts in cat["channels"]:
+            key = (category["id"], name)
+            body = {"name": name, "type": CHANNEL_TYPE[kind], "parent_id": category["id"],
+                    "permission_overwrites": ows}
+            if kind == "voice":
+                body["user_limit"] = opts.get("user_limit", 0)
+            else:
+                body["topic"] = opts.get("topic", "")
+            if key in chans:
+                api("PATCH", f"/channels/{chans[key]['id']}", body)
+                log(f"    [{kind}] {name} mis à jour")
+            else:
+                api("POST", f"/guilds/{gid}/channels", body)
+                log(f"    [{kind}] {name} créé" + (f" (limite {body['user_limit']})" if kind == "voice" and body["user_limit"] else ""))
+
+
+def give_admin_to_owner(gid, roles):
+    guild = api("GET", f"/guilds/{gid}")
+    owner_id = guild["owner_id"]
+    api("PUT", f"/guilds/{gid}/members/{owner_id}/roles/{roles['Admin']['id']}")
+    log(f"[membre] rôle Admin attribué au propriétaire du serveur ({owner_id})")
+    return guild
+
+
+def main():
+    if not TOKEN:
+        raise SystemExit("Définis la variable d'environnement DISCORD_TOKEN.")
+    me = api("GET", "/users/@me")
+    log(f"Connecté en tant que {me['username']} (bot)")
+    gid = pick_guild()
+    guild = api("GET", f"/guilds/{gid}")
+    log(f"Serveur cible : {guild['name']} ({gid})\n")
+
+    existing_roles = api("GET", f"/guilds/{gid}/roles")
+    roles = ensure_roles(gid, existing_roles)
+    restrict_everyone(gid)
+    ensure_channels(gid, roles)
+    give_admin_to_owner(gid, roles)
+    log("\nTerminé ✅  Le serveur RobRun est configuré.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)
