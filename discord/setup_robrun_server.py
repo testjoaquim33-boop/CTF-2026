@@ -103,7 +103,10 @@ CATEGORIES = [
         ],
         # Lecture seule pour tout le monde, écriture pour les Admins.
         "overwrites": {"everyone_deny": bits("SEND_MESSAGES", "SEND_MESSAGES_IN_THREADS", "ADD_REACTIONS"),
-                       "allow_roles": {"Admin": bits("SEND_MESSAGES", "ADD_REACTIONS")}},
+                       "allow_roles": {"Admin": bits("SEND_MESSAGES", "ADD_REACTIONS")},
+                       # Les bots (Carl-bot...) doivent pouvoir poster le message de vérification.
+                       "allow_bots": bits("VIEW_CHANNEL", "SEND_MESSAGES", "ADD_REACTIONS",
+                                          "READ_MESSAGE_HISTORY", "EMBED_LINKS")},
     },
     {
         "name": "💬 GÉNÉRAL",
@@ -241,6 +244,10 @@ def build_overwrites(gid, roles, spec):
     ows = [{"id": gid, "type": 0, "allow": "0", "deny": str(spec.get("everyone_deny", 0))}]
     for rname, allow in spec.get("allow_roles", {}).items():
         ows.append({"id": roles[rname]["id"], "type": 0, "allow": str(allow), "deny": "0"})
+    if spec.get("allow_bots"):
+        for r in api("GET", f"/guilds/{gid}/roles"):
+            if r["managed"] and r["id"] != gid:
+                ows.append({"id": r["id"], "type": 0, "allow": str(spec["allow_bots"]), "deny": "0"})
     return ows
 
 
