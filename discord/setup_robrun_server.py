@@ -197,11 +197,21 @@ def ensure_roles(gid, existing_roles):
         else:
             roles[name] = api("POST", f"/guilds/{gid}/roles", body)
             log(f"[rôle] {name:7} créé")
-    # Hiérarchie : Admin > Cheat > Membre > @everyone (positions décroissantes).
-    n = len(ROLES)
-    positions = [{"id": roles[name]["id"], "position": n - i} for i, (name, *_rest) in enumerate(ROLES)]
-    api("PATCH", f"/guilds/{gid}/roles", positions)
-    log("[rôle] hiérarchie Admin > Cheat > Membre appliquée")
+    # Hiérarchie : [rôle du bot] > Admin > Cheat > Membre > @everyone.
+    # Le rôle du bot doit rester tout en haut (il est inclus dans la requête,
+    # sinon Discord répond "Missing Permissions").
+    me = api("GET", "/users/@me")
+    member = api("GET", f"/guilds/{gid}/members/{me['id']}")
+    bot_roles = [r for r in api("GET", f"/guilds/{gid}/roles") if r["id"] in member["roles"]]
+    ordered_ids = [r["id"] for r in sorted(bot_roles, key=lambda r: -r["position"])]
+    ordered_ids += [roles[name]["id"] for name, *_rest in ROLES]  # du plus haut au plus bas
+    n = len(ordered_ids)
+    positions = [{"id": rid, "position": n - i} for i, rid in enumerate(ordered_ids)]
+    try:
+        api("PATCH", f"/guilds/{gid}/roles", positions)
+        log("[rôle] hiérarchie Admin > Cheat > Membre appliquée")
+    except SystemExit as e:
+        log(f"[rôle] ⚠ impossible de réordonner automatiquement ({e}) ; à faire à la main dans Paramètres > Rôles")
     return roles
 
 
@@ -225,6 +235,17 @@ def ensure_channels(gid, roles):
     cats = {c["name"]: c for c in existing if c["type"] == 4}
     chans = {(c.get("parent_id"), c["name"]): c for c in existing if c["type"] != 4}
 
+    # Salons créés par défaut par Discord sur un serveur neuf : on les réutilise
+    # (déplacés dans la bonne catégorie) au lieu de créer des doublons.
+    adopt = {(0, "général"): "général", (2, "Général"): "🔊 Lobby"}
+    adopted = {}
+    for c in existing:
+        if c["type"] == 4:
+            continue
+        target = adopt.get((c["type"], c["name"]))
+        if target and c.get("parent_id") not in {v["id"] for v in cats.values() if v["name"] in {x["name"] for x in CATEGORIES}}:
+            adopted[target] = c
+
     for pos, cat in enumerate(CATEGORIES):
         ows = build_overwrites(gid, roles, cat.get("overwrites"))
         if cat["name"] in cats:
@@ -247,9 +268,20 @@ def ensure_channels(gid, roles):
             if key in chans:
                 api("PATCH", f"/channels/{chans[key]['id']}", body)
                 log(f"    [{kind}] {name} mis à jour")
+            elif name in adopted:
+                api("PATCH", f"/channels/{adopted[name]['id']}", body)
+                log(f"    [{kind}] {name} récupéré depuis le salon par défaut « {adopted[name]['name']} »")
             else:
                 api("POST", f"/guilds/{gid}/channels", body)
                 log(f"    [{kind}] {name} créé" + (f" (limite {body['user_limit']})" if kind == "voice" and body["user_limit"] else ""))
+
+    # Catégories par défaut de Discord devenues vides -> supprimées.
+    refreshed = api("GET", f"/guilds/{gid}/channels")
+    for c in refreshed:
+        if c["type"] == 4 and c["name"] in ("Salons textuels", "Salons vocaux", "Text Channels", "Voice Channels"):
+            if not any(x.get("parent_id") == c["id"] for x in refreshed):
+                api("DELETE", f"/channels/{c['id']}")
+                log(f"[catégorie] {c['name']} (vide, par défaut) supprimée")
 
 
 def give_admin_to_owner(gid, roles):
