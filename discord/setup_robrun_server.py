@@ -85,6 +85,7 @@ ROLES = [
     ("Membre", BASE_PERMS,            0x3498DB, False, False),
 ]
 
+AFK_TIMEOUT = 1800  # 30 min d'inactivité en vocal avant déplacement vers 💤 AFK
 TRIO_COUNT = 5    # salons vocaux limités à 3
 SQUAD_COUNT = 3   # salons vocaux limités à 6
 RAID_COUNT = 2    # salons vocaux limités à 12
@@ -115,6 +116,9 @@ CATEGORIES = [
             ("text", "recherche-équipe", {"topic": "Cherche des coéquipiers pour RobRun (3 / 6 / 12)"}),
             ("text", "clips-et-screens", {"topic": "Vos meilleurs moments RobRun"}),
             ("voice", "🔊 Lobby", {"user_limit": 0}),
+            # Salon AFK natif : Discord y déplace les inactifs (muet/sourd, sans parler)
+            # au bout de AFK_TIMEOUT secondes. Valeurs possibles : 60, 300, 900, 1800, 3600.
+            ("voice", "💤 AFK", {"user_limit": 0, "afk_channel": True}),
         ],
     },
     {
@@ -303,6 +307,9 @@ def ensure_channels(gid, roles):
             else:
                 created = api("POST", f"/guilds/{gid}/channels", body)
                 log(f"    [{kind}] {name} créé" + (f" (limite {body['user_limit']})" if kind == "voice" and body["user_limit"] else ""))
+            if opts.get("afk_channel"):
+                api("PATCH", f"/guilds/{gid}", {"afk_channel_id": created["id"], "afk_timeout": AFK_TIMEOUT})
+                log(f"    [{kind}] {name} défini comme salon AFK ({AFK_TIMEOUT // 60} min d'inactivité)")
             if opts.get("system_channel"):
                 # Discord y poste les messages d'arrivée des nouveaux membres.
                 api("PATCH", f"/guilds/{gid}", {"system_channel_id": created["id"], "system_channel_flags": 0})

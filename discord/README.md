@@ -19,7 +19,7 @@ Le rôle Membre, obtenu en cliquant sur le bouton de vérification, débloque le
 **Salons**
 
 - 📢 INFOS : `#bienvenue` (arrivées des membres, personne n'écrit), `#annonces`, `#règles` (lecture seule, seuls les Admins écrivent)
-- 💬 GÉNÉRAL : `#général`, `#recherche-équipe`, `#clips-et-screens`, 🔊 Lobby
+- 💬 GÉNÉRAL : `#général`, `#recherche-équipe`, `#clips-et-screens`, 🔊 Lobby, 💤 AFK (salon AFK natif, 30 min d'inactivité)
 - 🎮 ROBRUN — TRIO (3) : Trio 1 → 5 (vocaux limités à 3)
 - 🎮 ROBRUN — SQUAD (6) : Squad 1 → 3 (vocaux limités à 6)
 - 🎮 ROBRUN — RAID (12) : Raid 1 → 2 (vocaux limités à 12)
