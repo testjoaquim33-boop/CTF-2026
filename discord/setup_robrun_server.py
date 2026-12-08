@@ -212,9 +212,14 @@ def ensure_roles(gid, existing_roles):
     # sinon Discord répond "Missing Permissions").
     me = api("GET", "/users/@me")
     member = api("GET", f"/guilds/{gid}/members/{me['id']}")
-    bot_roles = [r for r in api("GET", f"/guilds/{gid}/roles") if r["id"] in member["roles"]]
+    all_roles = [r for r in api("GET", f"/guilds/{gid}/roles") if r["id"] != gid]
+    bot_roles = [r for r in all_roles if r["id"] in member["roles"]]
     ordered_ids = [r["id"] for r in sorted(bot_roles, key=lambda r: -r["position"])]
-    ordered_ids += [roles[name]["id"] for name, *_rest in ROLES]  # du plus haut au plus bas
+    ordered_ids += [roles[name]["id"] for name, *_rest in ROLES if name != "Membre"]
+    # Les rôles des autres bots (Carl-bot...) sont placés au-dessus de Membre
+    # pour qu'ils puissent le donner (vérification, auto-rôle).
+    ordered_ids += [r["id"] for r in all_roles if r["managed"] and r["id"] not in ordered_ids]
+    ordered_ids.append(roles["Membre"]["id"])
     n = len(ordered_ids)
     positions = [{"id": rid, "position": n - i} for i, rid in enumerate(ordered_ids)]
     try:
