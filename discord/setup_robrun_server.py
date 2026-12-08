@@ -66,6 +66,12 @@ BASE_PERMS = bits(
     "USE_EXTERNAL_EMOJIS", "CONNECT", "SPEAK", "USE_VAD", "CHANGE_NICKNAME",
     "USE_APPLICATION_COMMANDS", "SEND_MESSAGES_IN_THREADS", "USE_SOUNDBOARD",
 )
+# Vérification par bouton : tant qu'une personne n'a pas cliqué (verify_bot.py),
+# elle n'a le rôle Membre et ne voit que #bienvenue et #règles.
+VERIFY_GATE = True
+EVERYONE_PERMS = 0 if VERIFY_GATE else BASE_PERMS
+LOBBY_VIEW = bits("VIEW_CHANNEL", "READ_MESSAGE_HISTORY")
+
 # "Cheat" = base + déplacer les membres entre salons vocaux (+ mute/deafen).
 CHEAT_PERMS = BASE_PERMS | bits("MOVE_MEMBERS", "MUTE_MEMBERS", "DEAFEN_MEMBERS")
 
@@ -89,10 +95,11 @@ CATEGORIES = [
         "name": "📢 INFOS",
         "channels": [
             ("text", "bienvenue", {"topic": "👋 Arrivées sur le serveur — personne ne peut écrire ici",
-                                   "system_channel": True,
+                                   "system_channel": True, "everyone_allow": LOBBY_VIEW,
                                    "everyone_deny": bits("SEND_MESSAGES", "SEND_MESSAGES_IN_THREADS", "ADD_REACTIONS")}),
+            ("text", "règles", {"topic": "Règles du serveur — clique sur le bouton pour accéder au serveur",
+                                "everyone_allow": LOBBY_VIEW}),
             ("text", "annonces", {"topic": "Annonces officielles du serveur RobRun"}),
-            ("text", "règles", {"topic": "Règles du serveur — à lire avant de jouer"}),
         ],
         # Lecture seule pour tout le monde, écriture pour les Admins.
         "overwrites": {"everyone_deny": bits("SEND_MESSAGES", "SEND_MESSAGES_IN_THREADS", "ADD_REACTIONS"),
@@ -219,9 +226,8 @@ def ensure_roles(gid, existing_roles):
 
 
 def restrict_everyone(gid):
-    # @everyone = permissions de base, donc jamais "déplacer les membres".
-    api("PATCH", f"/guilds/{gid}/roles/{gid}", {"permissions": str(BASE_PERMS)})
-    log("[rôle] @everyone limité aux permissions de base")
+    api("PATCH", f"/guilds/{gid}/roles/{gid}", {"permissions": str(EVERYONE_PERMS)})
+    log("[rôle] @everyone : " + ("aucun accès tant que non vérifié (bouton)" if VERIFY_GATE else "permissions de base"))
 
 
 def build_overwrites(gid, roles, spec):
@@ -268,9 +274,14 @@ def ensure_channels(gid, roles):
                 body["user_limit"] = opts.get("user_limit", 0)
             else:
                 body["topic"] = opts.get("topic", "")
-            if "everyone_deny" in opts:
-                # Salon en lecture seule pour tout le monde (les Admins passent outre).
-                body["permission_overwrites"] = [{"id": gid, "type": 0, "allow": "0", "deny": str(opts["everyone_deny"])}]
+            if "everyone_deny" in opts or "everyone_allow" in opts:
+                # Overwrite @everyone propre au salon, fusionné avec ceux de la catégorie.
+                merged = [o for o in ows if o["id"] != gid]
+                cat_ow = next((o for o in ows if o["id"] == gid), {"allow": "0", "deny": "0"})
+                allow = int(cat_ow["allow"]) | opts.get("everyone_allow", 0)
+                deny = (int(cat_ow["deny"]) | opts.get("everyone_deny", 0)) & ~allow
+                merged.append({"id": gid, "type": 0, "allow": str(allow), "deny": str(deny)})
+                body["permission_overwrites"] = merged
             if key in chans:
                 created = api("PATCH", f"/channels/{chans[key]['id']}", body)
                 log(f"    [{kind}] {name} mis à jour")

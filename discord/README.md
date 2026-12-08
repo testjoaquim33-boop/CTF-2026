@@ -12,7 +12,9 @@
 | Cheat   | Comme Membre + **déplacer** les membres entre vocaux, mute, deafen.    |
 | Membre  | Voir les salons, écrire, rejoindre les vocaux, parler. Pas de "mouv".  |
 
-`@everyone` est aligné sur les droits de Membre (donc jamais de déplacement).
+`@everyone` (non vérifié) ne voit que `#bienvenue` et `#règles`, en lecture seule.
+Le rôle Membre, obtenu en cliquant sur le bouton de vérification, débloque le reste
+(`VERIFY_GATE = False` dans le script pour revenir à un serveur ouvert).
 
 **Salons**
 
@@ -42,7 +44,23 @@ Le script est idempotent : on peut le relancer, il met à jour sans dupliquer ni
 Le script donne aussi le rôle Membre à tous les humains déjà présents
 (nécessite « Server Members Intent » activé dans l'onglet Bot du Developer Portal).
 
-## Rôle Membre automatique à l'arrivée
+## Vérification par bouton (rôle Membre)
+
+Un bouton Discord ne réagit que si un bot est en ligne. Deux options :
+
+- **Bot public gratuit (recommandé)** : Carl-bot, type de reaction role « verify »,
+  rôle `Membre`, posté dans `#règles`. Le rôle de Carl-bot doit être placé
+  au-dessus de `Membre` dans Paramètres → Rôles.
+- **Bot maison** : `verify_bot.py` poste les règles + un bouton
+  « ✅ J'accepte les règles » dans `#règles` et donne `Membre` au clic.
+  À faire tourner sur une machine toujours allumée (Server Members Intent activé) :
+
+```bash
+pip install -U discord.py
+DISCORD_TOKEN="le_token" python3 discord/verify_bot.py
+```
+
+## Rôle Membre automatique à l'arrivée (sans vérification)
 
 Discord ne le fait pas nativement : il faut un bot allumé en permanence.
 
