@@ -16,7 +16,7 @@
 
 **Salons**
 
-- 📢 INFOS : `#annonces`, `#règles` (lecture seule, seuls les Admins écrivent)
+- 📢 INFOS : `#bienvenue` (arrivées des membres, personne n'écrit), `#annonces`, `#règles` (lecture seule, seuls les Admins écrivent)
 - 💬 GÉNÉRAL : `#général`, `#recherche-équipe`, `#clips-et-screens`, 🔊 Lobby
 - 🎮 ROBRUN — TRIO (3) : Trio 1 → 5 (vocaux limités à 3)
 - 🎮 ROBRUN — SQUAD (6) : Squad 1 → 3 (vocaux limités à 6)

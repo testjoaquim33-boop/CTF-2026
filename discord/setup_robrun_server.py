@@ -88,6 +88,9 @@ CATEGORIES = [
     {
         "name": "📢 INFOS",
         "channels": [
+            ("text", "bienvenue", {"topic": "👋 Arrivées sur le serveur — personne ne peut écrire ici",
+                                   "system_channel": True,
+                                   "everyone_deny": bits("SEND_MESSAGES", "SEND_MESSAGES_IN_THREADS", "ADD_REACTIONS")}),
             ("text", "annonces", {"topic": "Annonces officielles du serveur RobRun"}),
             ("text", "règles", {"topic": "Règles du serveur — à lire avant de jouer"}),
         ],
@@ -265,15 +268,22 @@ def ensure_channels(gid, roles):
                 body["user_limit"] = opts.get("user_limit", 0)
             else:
                 body["topic"] = opts.get("topic", "")
+            if "everyone_deny" in opts:
+                # Salon en lecture seule pour tout le monde (les Admins passent outre).
+                body["permission_overwrites"] = [{"id": gid, "type": 0, "allow": "0", "deny": str(opts["everyone_deny"])}]
             if key in chans:
-                api("PATCH", f"/channels/{chans[key]['id']}", body)
+                created = api("PATCH", f"/channels/{chans[key]['id']}", body)
                 log(f"    [{kind}] {name} mis à jour")
             elif name in adopted:
-                api("PATCH", f"/channels/{adopted[name]['id']}", body)
+                created = api("PATCH", f"/channels/{adopted[name]['id']}", body)
                 log(f"    [{kind}] {name} récupéré depuis le salon par défaut « {adopted[name]['name']} »")
             else:
-                api("POST", f"/guilds/{gid}/channels", body)
+                created = api("POST", f"/guilds/{gid}/channels", body)
                 log(f"    [{kind}] {name} créé" + (f" (limite {body['user_limit']})" if kind == "voice" and body["user_limit"] else ""))
+            if opts.get("system_channel"):
+                # Discord y poste les messages d'arrivée des nouveaux membres.
+                api("PATCH", f"/guilds/{gid}", {"system_channel_id": created["id"], "system_channel_flags": 0})
+                log(f"    [{kind}] {name} défini comme salon d'arrivée (salon système)")
 
     # Catégories par défaut de Discord devenues vides -> supprimées.
     refreshed = api("GET", f"/guilds/{gid}/channels")
