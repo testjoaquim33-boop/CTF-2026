@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+:root{--navy:#1B2A56;--blue:#2E6DB4;--light:#DCEBFA;--grey:#F2F4F7;--mid:#C9D1DC;--green:#1E7B45;--greenbg:#E4F4EA;--red:#B3261E;--redbg:#FBE7E5;--orange:#B85C00;--orangebg:#FDEFD9}
+*{box-sizing:border-box}body{margin:0;font-family:Carlito,Calibri,'Liberation Sans',sans-serif;color:#1F2933;background:#fff}
+.fig{width:1100px;padding:18px;background:#fff;margin-bottom:40px}
+.tag{font-size:13px;color:#5A6675;font-style:italic;margin-top:8px;text-align:right}
+.b{border:2px solid var(--navy);border-radius:8px;padding:10px 12px;background:#fff;font-size:17px;line-height:1.25}
+.b h4{margin:0 0 4px;font-size:18px;color:var(--navy)}.b small{font-size:14px;color:#44505F}
+.navy{background:var(--navy);color:#fff;border-color:var(--navy)}.navy h4,.navy small{color:#fff}
+.lt{background:var(--light);border-color:var(--blue)}.gr{background:var(--grey);border-color:var(--mid)}
+.ok{background:var(--greenbg);border-color:var(--green)}.no{background:var(--redbg);border-color:var(--red)}.wa{background:var(--orangebg);border-color:var(--orange)}
+.row{display:flex;gap:12px;align-items:stretch}.col{display:flex;flex-direction:column;gap:10px}.f1{flex:1}.f2{flex:2}.f3{flex:3}
+.arr{font-size:30px;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:bold;min-width:34px}
+.down{text-align:center;font-size:26px;color:var(--blue);line-height:1;font-weight:bold}
+.n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;font-size:15px;align-items:center;justify-content:center;margin-right:6px}
+.navy .n{background:#fff;color:var(--navy)}
+.k{display:inline-block;border:1.5px solid #555;border-bottom-width:3px;border-radius:5px;padding:1px 8px;font-family:'DejaVu Sans Mono',monospace;font-size:14px;background:#fff;color:#111}
+ul{margin:4px 0 0 18px;padding:0}li{margin:1px 0;font-size:15.5px}
+table.t{border-collapse:collapse;width:100%;font-size:16px}table.t td,table.t th{border:1.5px solid var(--navy);padding:5px 9px}table.t th{background:var(--navy);color:#fff}
+.menu{border-left:6px solid var(--orange)}
+</style></head><body>
+
+<div class="fig" id="arbre">
+ <div class="b navy" style="text-align:center;font-size:19px"><b>Quel bail pour ce local ?</b></div><div class="down">▼</div>
+ <div class="b lt" style="text-align:center"><b>Le locataire y habite-t-il à titre de résidence principale</b> (au moins 8 mois par an) ?</div>
+ <div class="row" style="margin-top:8px">
+  <div class="col f1"><div class="down">OUI ▼</div>
+   <div class="b ok"><b>Loi du 6 juillet 1989, obligatoire</b><br><small>Sans meubles : <b>bail vide</b> (3 ou 6 ans)<br>Avec le mobilier réglementaire : <b>bail meublé</b> (1 an ; 9 mois étudiant)<br>Besoin temporaire justifié : <b>bail mobilité</b> (1 à 10 mois)<br>Habitation + activité : <b>bail mixte</b><br>Plusieurs locataires : <b>colocation</b></small></div>
+   <div class="b gr"><small>Cas particuliers : logement construit avant 1948 et occupé avant 1986 (loi de 1948) · logement conventionné Anah · logement social.</small></div></div>
+  <div class="col f1"><div class="down">NON ▼</div>
+   <div class="b lt" style="text-align:center"><b>Y exerce-t-il une activité ?</b></div>
+   <div class="row"><div class="col f1"><div class="down">OUI ▼</div><div class="b wa"><small>Commerce, artisanat, industrie avec fonds : <b>bail commercial</b> (9 ans) ou <b>dérogatoire</b> (3 ans au plus)<br>Profession libérale : <b>bail professionnel</b> (6 ans)</small></div></div>
+    <div class="col f1"><div class="down">NON ▼</div><div class="b gr"><small>Résidence secondaire, logement loué à une société, logement de fonction, parking seul : <b>bail du code civil</b><br>Séjour de vacances : <b>location saisonnière</b></small></div></div></div></div></div>
+</div>
+<div class="fig" id="durees">
+ <table class="t"><tr><th style="width:27%">Bail</th><th>Durée minimale ou maximale</th></tr>
+ <tr><td>Mobilité</td><td><div style="background:var(--orange);height:16px;width:5%;display:inline-block;vertical-align:middle"></div> 1 à 10 mois, non renouvelable</td></tr>
+ <tr><td>Meublé étudiant</td><td><div style="background:var(--blue);height:16px;width:5%;display:inline-block;vertical-align:middle"></div> 9 mois</td></tr>
+ <tr><td>Meublé</td><td><div style="background:var(--blue);height:16px;width:7%;display:inline-block;vertical-align:middle"></div> 1 an, reconduit</td></tr>
+ <tr><td>Dérogatoire (commerce)</td><td><div style="background:var(--orange);height:16px;width:20%;display:inline-block;vertical-align:middle"></div> 3 ans au plus, baux successifs compris</td></tr>
+ <tr><td>Vide, bailleur particulier</td><td><div style="background:var(--green);height:16px;width:20%;display:inline-block;vertical-align:middle"></div> 3 ans minimum</td></tr>
+ <tr><td>Vide, bailleur société</td><td><div style="background:var(--green);height:16px;width:40%;display:inline-block;vertical-align:middle"></div> 6 ans minimum</td></tr>
+ <tr><td>Professionnel</td><td><div style="background:var(--navy);height:16px;width:40%;display:inline-block;vertical-align:middle"></div> 6 ans minimum</td></tr>
+ <tr><td>Commercial</td><td><div style="background:var(--navy);height:16px;width:60%;display:inline-block;vertical-align:middle"></div> 9 ans minimum</td></tr></table>
+ <div class="b gr" style="margin-top:8px;text-align:center"><small>Échelle indicative. Bail du code civil, parking seul, location saisonnière : durée fixée par le contrat.</small></div>
+</div>
+</body></html>
