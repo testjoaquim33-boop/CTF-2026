@@ -81,7 +81,7 @@ ws = sheet('Mode d\'emploi', 'Classeur de calculs – Comptabilité en gestion l
 rows = [('Règles d’utilisation', None), ('1. Saisir', 'Uniquement dans les cellules jaunes marquées « ✎ ». Les listes déroulantes limitent les choix possibles.'),
         ('2. Lire', 'Les cellules grises marquées « ■ » sont calculées. Les lignes bleues « ➜ » affichent un message de contrôle ou une alerte.'),
         ('3. Vérifier', 'Refaire le calcul à la main sur un dossier (fiche 06) avant de se fier à un onglet. Comparer avec le résultat de La Solution Crypto.'),
-        ('4. Paramètres légaux', 'Plafonds, délais et taux figurent dans des cellules jaunes « Paramètre » avec leur source dans la colonne de droite. Ils sont à jour à la date indiquée ci-dessous : les revérifier avant usage (fiche 03).'),
+        ('4. Paramètres légaux', 'Plafonds, délais et taux figurent dans des cellules jaunes « Paramètre » avec leur source. Ils ont été vérifiés le 11 décembre 2026 sur Service-Public et l’INSEE (fiche 03) : les revérifier avant usage.'),
         ('5. Indices', 'Les indices IRL, ILC, ILAT et ICC ne sont pas stockés : saisir les valeurs publiées par l’INSEE (insee.fr) pour le trimestre de référence du bail.'),
         ('6. Limites', 'Ce classeur est un outil d’aide au calcul et de contrôle. Il ne constitue ni une validation juridique ni une validation comptable. Le bail, le mandat et les procédures de l’agence priment. En cas de doute : responsable comptable.'),
         ('7. Confidentialité', 'Les exemples sont fictifs. Ne pas enregistrer de données réelles de clients dans un fichier sorti de l’agence.'),
@@ -98,7 +98,7 @@ for a, b in rows:
     c.font = Font(bold=True); c.border = BOX; c.alignment = Alignment(vertical='top'); d = ws.cell(r, 2, b); d.alignment = Alignment(wrap_text=True, vertical='top'); d.border = BOX; ws.row_dimensions[r].height = 32; r += 1
 for a, b in tabs:
     c = ws.cell(r, 1, a); c.hyperlink = f"#'{a}'!A1"; c.font = Font(color=BLUE, underline='single', bold=True); c.border = BOX; d = ws.cell(r, 2, b); d.border = BOX; r += 1
-r += 1; ws.cell(r, 1, 'Mise à jour').font = Font(bold=True); ws.cell(r, 2, '11 décembre 2026 – version 1')
+r += 1; ws.cell(r, 1, 'Mise à jour').font = Font(bold=True); ws.cell(r, 2, '11 décembre 2026 – version 2')
 
 # ───────────────────────── 2. Régul charges
 ws = sheet('Régul charges', 'Régularisation annuelle des charges locatives', 'Solde = quote-part de charges récupérables du lot sur la période d’occupation − provisions appelées. Positif : complément dû par le locataire. Négatif : trop-perçu à rembourser.', (40, 16, 16, 16, 16, 18, 40))
@@ -133,9 +133,9 @@ RECAP += [('Régul charges', 'Quote-part du lot', 'Charge récupérable × tanti
 
 # ───────────────────────── 3. Révision IRL
 ws = sheet('Révision IRL', 'Révision annuelle du loyer d’habitation (IRL)', 'Nouveau loyer = loyer en cours × nouvel indice ÷ indice précédent, même trimestre de référence. La révision n’est possible que si le bail la prévoit.')
-r, K = block(ws, 5, [(None, 'Données du bail', None, 'sec'), ('loy', 'Loyer mensuel hors charges en cours', 650.00, 'in', EUR), ('tri', 'Trimestre de référence du bail', 'T2', 'in', None, 'Celui indiqué au bail'),
-    ('old', 'Indice précédent (même trimestre, année N-1)', 140.59, 'in', IDX, 'Valeur d’illustration : saisir l’indice publié par l’INSEE'), ('new', 'Nouvel indice (même trimestre, année N)', 142.06, 'in', IDX, 'Valeur d’illustration : saisir l’indice publié par l’INSEE'),
-    ('dpr', 'Date de révision prévue au bail', D(2026, 9, 1), 'in', DATE), ('dde', 'Date à laquelle la révision est demandée', D(2026, 9, 1), 'in', DATE, 'Date d’envoi de l’avis au locataire'),
+r, K = block(ws, 5, [(None, 'Données du bail', None, 'sec'), ('loy', 'Loyer mensuel hors charges en cours', 650.00, 'in', EUR), ('tri', 'Trimestre de référence du bail', 'T3', 'in', None, 'Celui indiqué au bail'),
+    ('old', 'Indice précédent (même trimestre, année N-1)', 145.77, 'in', IDX, 'IRL du 3e trimestre 2025 (INSEE)'), ('new', 'Nouvel indice (même trimestre, année N)', 148.06, 'in', IDX, 'IRL du 3e trimestre 2026, paru le 15/10/2026 (INSEE)'),
+    ('dpr', 'Date de révision prévue au bail', D(2026, 12, 1), 'in', DATE), ('dde', 'Date à laquelle la révision est demandée', D(2026, 12, 1), 'in', DATE, 'Date d’envoi de l’avis au locataire'),
     ('dpe', 'Classe énergétique du logement (DPE)', 'D', 'in', None, 'Liste : A à G, ou « Absent »'), ('cla', 'Le bail contient une clause de révision', 'Oui', 'in'),
     (None, 'Résultat', None, 'sec'), ('nl', 'Nouveau loyer mensuel', '=ROUND({loy}*{new}/{old},2)', 'out', EUR), ('aug', 'Augmentation mensuelle', '=ROUND({nl}-{loy},2)', 'out', EUR), ('var', 'Variation de l’indice', '={new}/{old}-1', 'out', PCT),
     ('eff', 'Date d’effet à retenir', '=MAX({dpr},{dde})', 'out', DATE, 'La révision demandée en retard ne prend effet qu’à la date de la demande'),
@@ -151,8 +151,8 @@ RECAP += [('Révision IRL', 'Nouveau loyer', 'Loyer × nouvel indice ÷ indice p
 ws = sheet('Révision ILC-ILAT', 'Indexation d’un loyer commercial ou professionnel (ILC, ILAT, ICC)', 'Même principe que l’IRL, avec l’indice et la périodicité prévus au bail. L’alerte de variation compare le nouveau loyer au loyer d’origine.')
 r, K = block(ws, 5, [(None, 'Données du bail', None, 'sec'), ('ind', 'Indice prévu au bail', 'ILC', 'in', None, 'ILC, ILAT ou ICC selon le bail'), ('loy', 'Loyer annuel hors taxes en cours', 24000.00, 'in', EUR),
     ('ori', 'Loyer annuel fixé à l’origine ou à la dernière fixation', 22800.00, 'in', EUR, 'Fixation contractuelle ou judiciaire précédente'),
-    ('old', 'Indice de base (dernière indexation)', 130.00, 'in', IDX, 'Valeur d’illustration : saisir l’indice INSEE'), ('new', 'Nouvel indice', 133.25, 'in', IDX, 'Valeur d’illustration : saisir l’indice INSEE'),
-    ('tva', 'Loyer soumis à TVA', 'Oui', 'in'), ('tx', 'Paramètre : taux de TVA', 0.20, 'in', PCT, 'Taux normal'), ('seu', 'Paramètre : seuil d’alerte de variation', 0.25, 'in', PCT, 'Code de commerce, art. L145-39 (clause d’échelle mobile)'),
+    ('old', 'Indice de base (dernière indexation)', 136.81, 'in', IDX, 'ILC du 2e trimestre 2025 (INSEE)'), ('new', 'Nouvel indice', 137.16, 'in', IDX, 'ILC du 2e trimestre 2026, paru le 23/09/2026 (INSEE)'),
+    ('tva', 'Loyer soumis à TVA', 'Oui', 'in'), ('tx', 'Paramètre : taux de TVA', 0.20, 'in', PCT, 'Taux normal'), ('seu', 'Paramètre : seuil d’alerte de variation', 0.25, 'in', PCT, 'Code de commerce, art. L145-39 – fiche 03, § 7'),
     (None, 'Résultat', None, 'sec'), ('nl', 'Nouveau loyer annuel HT', '=ROUND({loy}*{new}/{old},2)', 'out', EUR), ('tri', 'Nouveau loyer trimestriel HT', '=ROUND({nl}/4,2)', 'out', EUR), ('men', 'Nouveau loyer mensuel HT', '=ROUND({nl}/12,2)', 'out', EUR),
     ('tt', 'Nouveau loyer trimestriel TTC', '=IF({tva}="Oui",ROUND({tri}*(1+{tx}),2),{tri})', 'out', EUR), ('var', 'Variation de l’indice', '={new}/{old}-1', 'out', PCT), ('cum', 'Variation par rapport au loyer d’origine', '=IF({ori}>0,{nl}/{ori}-1,0)', 'out', PCT),
     ('a1', 'Contrôle', '=IF(ABS({cum})>{seu},"⚠ Variation de plus d’un quart depuis la dernière fixation : une révision judiciaire peut être demandée – alerter le responsable","✔ Variation inférieure au seuil d’alerte")', 'msg'),
@@ -232,16 +232,17 @@ alert(ws, K['a'], f'LEFT({K["a"]},1)="⚠"', WABG)
 RECAP += [('Vétusté', 'Taux de vétusté', '(Âge − franchise) × (1 − part résiduelle) ÷ (durée de vie − franchise), plafonné', '=MIN(1-B9;MAX(0;(B12-B8)*B13))'), ('Vétusté', 'Part du locataire', 'Coût × (1 − taux de vétusté)', '=ARRONDI(B6*(1-B14);2)')]
 
 # ───────────────────────── 10. Honoraires
-ws = sheet('Honoraires', 'Honoraires de gestion et de location', 'Honoraires de gestion = base × taux du mandat. Honoraires de location : la part du locataire est plafonnée au m² et ne peut dépasser celle du bailleur.')
+ws = sheet('Honoraires', 'Honoraires de gestion et de location', 'Honoraires de gestion = base × taux du mandat. Honoraires de location : la part du locataire est plafonnée au m² et ne peut dépasser la moitié du prix.')
 r, K = block(ws, 5, [(None, 'Honoraires de gestion (mandat)', None, 'sec'), ('bas', 'Base du mois (encaissé ou quittancé selon le mandat)', 730.00, 'in', EUR), ('tx', 'Taux HT prévu au mandat', 0.06, 'in', PCT),
     ('tva', 'Paramètre : taux de TVA', 0.20, 'in', PCT), ('ht', 'Honoraires HT', '=ROUND({bas}*{tx},2)', 'out', EUR), ('tv', 'TVA', '=ROUND({ht}*{tva},2)', 'out', EUR), ('ttc', 'Honoraires TTC', '={ht}+{tv}', 'out', EUR),
     (None, 'Honoraires de location – part du locataire (habitation)', None, 'sec'), ('m2', 'Surface habitable (m²)', 42.00, 'in', IDX),
-    ('pv', 'Paramètre : plafond visite, dossier, bail (€ TTC/m²)', 10.00, 'in', EUR, 'Décret n° 2014-890 : 12 € zone très tendue, 10 € zone tendue, 8 € ailleurs – à confirmer pour la commune (fiche 03)'),
-    ('pe', 'Paramètre : plafond état des lieux (€ TTC/m²)', 3.00, 'in', EUR, 'Décret n° 2014-890'), ('hb', 'Honoraires TTC facturés au bailleur pour ces prestations', 700.00, 'in', EUR),
-    ('fl', 'Honoraires TTC prévus pour le locataire', 546.00, 'in', EUR, 'Montant du barème de l’agence'), ('max', 'Plafond légal pour le locataire', '=ROUND({m2}*({pv}+{pe}),2)', 'out', EUR),
-    ('ok', 'Montant facturable au locataire', '=MIN({fl},{max},{hb})', 'out', EUR), ('a', 'Contrôle', '=IF({fl}>{max},"✘ Barème supérieur au plafond au m² : limiter à "&FIXED({max},2)&" €",IF({fl}>{hb},"✘ Le locataire ne peut pas payer plus que le bailleur","✔ Montant conforme aux deux plafonds"))', 'msg')])
+    ('pv', 'Paramètre : plafond visite, dossier, bail (€ TTC/m²)', 10.09, 'in', EUR, '2026 : 12,10 € zone très tendue, 10,09 € zone tendue, 8,07 € ailleurs (Service-Public F375). À confirmer pour la commune – fiche 03, § 6'),
+    ('pe', 'Paramètre : plafond état des lieux d’entrée (€ TTC/m²)', 3.03, 'in', EUR, '2026 : 3,03 € partout (Service-Public F375)'), ('ft', 'Prix TTC total de ces prestations (bailleur + locataire)', 1100.00, 'in', EUR, 'Barème de l’agence'),
+    ('fl', 'Part TTC prévue pour le locataire', 550.00, 'in', EUR, 'Barème de l’agence'), ('max', 'Plafond au m² pour le locataire', '=ROUND({m2}*({pv}+{pe}),2)', 'out', EUR), ('moi', 'Moitié du prix total', '=ROUND({ft}/2,2)', 'out', EUR),
+    ('ok', 'Montant facturable au locataire', '=MIN({fl},{max},{moi})', 'out', EUR), ('pb', 'Part restant au bailleur', '={ft}-{ok}', 'out', EUR),
+    ('a', 'Contrôle', '=IF({fl}>{max},"✘ Part supérieure au plafond au m² : limiter à "&FIXED({max},2)&" €",IF({fl}>{moi},"✘ Le locataire ne peut pas payer plus de la moitié","✔ Montant conforme aux deux plafonds"))', 'msg')])
 alert(ws, K['a'], f'LEFT({K["a"]},1)="✘"', NOBG); alert(ws, K['a'], f'LEFT({K["a"]},1)="✔"', OKBG)
-RECAP += [('Honoraires', 'Honoraires de gestion HT', 'Base × taux', '=ARRONDI(B6*B7;2)'), ('Honoraires', 'Plafond locataire', 'Surface × (plafond visite-dossier-bail + plafond état des lieux)', '=ARRONDI(B13*(B14+B15);2)')]
+RECAP += [('Honoraires', 'Honoraires de gestion HT', 'Base × taux', '=ARRONDI(B6*B7;2)'), ('Honoraires', 'Plafond locataire', 'Le plus faible de : part prévue, surface × plafonds au m², moitié du prix total', '=MIN(part;ARRONDI(surface*(plafond1+plafond2);2);total/2)')]
 
 # ───────────────────────── 11. HT-TVA-TTC
 ws = sheet('HT-TVA-TTC', 'Conversions HT, TVA, TTC', 'Trois calculs indépendants. Le taux est modifiable.')
