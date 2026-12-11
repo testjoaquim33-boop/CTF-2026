@@ -39,9 +39,13 @@ const body = () => [
   h2('4.2 Limites de mes moyens, dites clairement'),
   ...bul(['**Captures d’écran** : je ne peux pas me connecter à votre logiciel. Seules les captures du site d’aide public de l’éditeur sont utilisées, avec leur source.', '**Photographies réelles** de logements : je n’en dispose pas. La fiche 04 utilisera des illustrations pédagogiques dessinées, identifiées comme telles, sauf si vous fournissez vos propres photos anonymisées.',
     '**Validation juridique** : chaque règle sera sourcée et datée, mais le manuel ne remplace ni votre responsable, ni un juriste.', '**Paramétrage de votre agence** : plan comptable, journaux, taux d’honoraires et procédures internes ne me sont pas connus.']),
-  h2('4.3 Les seules questions indispensables'),
-  ...num(['Quelle est la **version** affichée dans la barre de titre de votre logiciel, et quels modules voyez-vous (Gérance seul, Comptabilité générale, Organiseur…) ?', 'Votre agence gère-t-elle surtout de l’**habitation** (vide, meublé), ou aussi des baux commerciaux et professionnels ? Cela fixe le niveau de détail de la fiche 02.',
-    'Dans quelle **commune** se situent la majorité des biens (zone tendue, encadrement des loyers) ?', 'Les honoraires de gestion de l’agence sont-ils calculés sur l’**encaissé** ou le **quittancé**, et l’agence est-elle assujettie à la TVA ?', 'Pouvez-vous me transmettre, avec l’accord de votre employeur et après anonymisation, les captures listées au § 10 de la fiche 01 ?']),
+  h2('4.3 Vos réponses et les questions restantes'),
+  ...table(['Question', 'Votre réponse (11/12/2026)', 'Conséquence pour le manuel'], [
+    ['Version du logiciel', '**6.2.10 – Module Gérance**, migration en **6.4** prévue', 'Les fonctions des versions 6.3 et 6.4 sont conservées et signalées « après migration » (fiche 01, § 1.2 bis).'],
+    ['Baux gérés', '**Habitation et commercial**', 'Les fiches 02, 03 et 06 traitent en détail le bail d’habitation (vide, meublé) et le bail commercial ; les autres baux sont présentés plus brièvement.'],
+    ['Communes', '**Houilles, Carrières-sur-Seine, Sartrouville, Chatou** (Yvelines)', 'Zone tendue, encadrement et plafonds d’honoraires sont vérifiés pour ces quatre communes (fiche 03).']], [22, 30, 48]),
+  p('**Questions encore ouvertes :**'),
+  ...num(['Les honoraires de gestion de l’agence sont-ils calculés sur l’**encaissé** ou le **quittancé**, et l’agence est-elle assujettie à la TVA ?', 'Pouvez-vous me transmettre, avec l’accord de votre employeur et après anonymisation, les captures listées au § 10 de la fiche 01 ?']),
   ...box('warn', 'Confidentialité', 'Avant toute transmission : accord de l’employeur, puis masquage des noms, adresses, téléphones, e-mails, IBAN, identifiants, numéros de dossiers, signatures et données fiscales.'),
 ];
 build({ enTete: 'Plan du manuel et ressources', maj: MAJ, titreDoc: 'Plan détaillé du manuel et ressources' },
