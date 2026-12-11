@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+:root{--navy:#1B2A56;--blue:#2E6DB4;--light:#DCEBFA;--grey:#F2F4F7;--mid:#C9D1DC;--green:#1E7B45;--greenbg:#E4F4EA;--red:#B3261E;--redbg:#FBE7E5;--orange:#B85C00;--orangebg:#FDEFD9}
+*{box-sizing:border-box}body{margin:0;font-family:Carlito,Calibri,'Liberation Sans',sans-serif;color:#1F2933;background:#fff}
+.fig{width:1100px;padding:18px;background:#fff;margin-bottom:40px}
+.tag{font-size:13px;color:#5A6675;font-style:italic;margin-top:8px;text-align:right}
+.b{border:2px solid var(--navy);border-radius:8px;padding:10px 12px;background:#fff;font-size:17px;line-height:1.25}
+.b h4{margin:0 0 4px;font-size:18px;color:var(--navy)}.b small{font-size:14px;color:#44505F}
+.navy{background:var(--navy);color:#fff;border-color:var(--navy)}.navy h4,.navy small{color:#fff}
+.lt{background:var(--light);border-color:var(--blue)}.gr{background:var(--grey);border-color:var(--mid)}
+.ok{background:var(--greenbg);border-color:var(--green)}.no{background:var(--redbg);border-color:var(--red)}.wa{background:var(--orangebg);border-color:var(--orange)}
+.row{display:flex;gap:12px;align-items:stretch}.col{display:flex;flex-direction:column;gap:10px}.f1{flex:1}.f2{flex:2}.f3{flex:3}
+.arr{font-size:30px;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:bold;min-width:34px}
+.down{text-align:center;font-size:26px;color:var(--blue);line-height:1;font-weight:bold}
+.n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;font-size:15px;align-items:center;justify-content:center;margin-right:6px}
+.navy .n{background:#fff;color:var(--navy)}
+.k{display:inline-block;border:1.5px solid #555;border-bottom-width:3px;border-radius:5px;padding:1px 8px;font-family:'DejaVu Sans Mono',monospace;font-size:14px;background:#fff;color:#111}
+ul{margin:4px 0 0 18px;padding:0}li{margin:1px 0;font-size:15.5px}
+table.t{border-collapse:collapse;width:100%;font-size:16px}table.t td,table.t th{border:1.5px solid var(--navy);padding:5px 9px}table.t th{background:var(--navy);color:#fff}
+.menu{border-left:6px solid var(--orange)}
+</style></head><body>
+
+<div class="fig" id="regul">
+ <div class="row">
+  <div class="b lt f1"><span class="n">1</span><b>Charges récupérables de l’immeuble</b><br><small>Décompte du syndic ou factures, poste par poste</small></div><div class="arr">×</div>
+  <div class="b lt f1"><span class="n">2</span><b>Clé de répartition du lot</b><br><small>Tantièmes du lot ÷ total des tantièmes, ou relevé de compteur</small></div><div class="arr">×</div>
+  <div class="b lt f1"><span class="n">3</span><b>Prorata d’occupation</b><br><small>Jours d’occupation ÷ jours de l’exercice</small></div></div>
+ <div class="down">= ▼</div>
+ <div class="row"><div class="b navy f1" style="text-align:center"><b>Part de charges du locataire</b></div><div class="arr">−</div><div class="b gr f1" style="text-align:center"><b>Provisions appelées</b> sur la même période</div></div>
+ <div class="down">= ▼</div>
+ <div class="row"><div class="b wa f1"><b>Solde positif</b><br><small>Complément à quittancer au locataire. Étalement sur 12 mois possible si la régularisation est tardive.</small></div><div class="b ok f1"><b>Solde négatif</b><br><small>Trop-perçu à rembourser au locataire ou à déduire du prochain appel.</small></div></div>
+</div>
+<div class="fig" id="prorata">
+ <div class="b gr" style="padding:14px">
+  <div style="display:flex;height:46px;border:2px solid var(--navy);border-radius:6px;overflow:hidden;font-weight:bold">
+   <div style="flex:11;background:#fff;display:flex;align-items:center;justify-content:center">1ᵉʳ → 11 mars : non occupé (11 jours)</div>
+   <div style="flex:20;background:var(--light);display:flex;align-items:center;justify-content:center;border-left:2px solid var(--navy)">12 → 31 mars : occupé (20 jours, entrée incluse)</div></div>
+  <div style="text-align:center;margin-top:10px;font-size:19px"><b>Loyer dû = 730,00 € × 20 ÷ 31 = 470,97 €</b></div>
+  <div style="text-align:center"><small>Méthode des jours réels. Avec la méthode des 30 jours : 730,00 × 20 ÷ 30 = 486,67 €. La méthode est celle du bail ou de l’agence, appliquée à tous.</small></div></div>
+</div>
+</body></html>
