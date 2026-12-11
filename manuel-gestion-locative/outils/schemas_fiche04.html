@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+:root{--navy:#1B2A56;--blue:#2E6DB4;--light:#DCEBFA;--grey:#F2F4F7;--mid:#C9D1DC;--green:#1E7B45;--greenbg:#E4F4EA;--red:#B3261E;--redbg:#FBE7E5;--orange:#B85C00;--orangebg:#FDEFD9}
+*{box-sizing:border-box}body{margin:0;font-family:Carlito,Calibri,'Liberation Sans',sans-serif;color:#1F2933;background:#fff}
+.fig{width:1100px;padding:18px;background:#fff;margin-bottom:40px}
+.tag{font-size:13px;color:#5A6675;font-style:italic;margin-top:8px;text-align:right}
+.b{border:2px solid var(--navy);border-radius:8px;padding:10px 12px;background:#fff;font-size:17px;line-height:1.25}
+.b h4{margin:0 0 4px;font-size:18px;color:var(--navy)}.b small{font-size:14px;color:#44505F}
+.navy{background:var(--navy);color:#fff;border-color:var(--navy)}.navy h4,.navy small{color:#fff}
+.lt{background:var(--light);border-color:var(--blue)}.gr{background:var(--grey);border-color:var(--mid)}
+.ok{background:var(--greenbg);border-color:var(--green)}.no{background:var(--redbg);border-color:var(--red)}.wa{background:var(--orangebg);border-color:var(--orange)}
+.row{display:flex;gap:12px;align-items:stretch}.col{display:flex;flex-direction:column;gap:10px}.f1{flex:1}.f2{flex:2}.f3{flex:3}
+.arr{font-size:30px;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:bold;min-width:34px}
+.down{text-align:center;font-size:26px;color:var(--blue);line-height:1;font-weight:bold}
+.n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;font-size:15px;align-items:center;justify-content:center;margin-right:6px}
+.navy .n{background:#fff;color:var(--navy)}
+.k{display:inline-block;border:1.5px solid #555;border-bottom-width:3px;border-radius:5px;padding:1px 8px;font-family:'DejaVu Sans Mono',monospace;font-size:14px;background:#fff;color:#111}
+ul{margin:4px 0 0 18px;padding:0}li{margin:1px 0;font-size:15.5px}
+table.t{border-collapse:collapse;width:100%;font-size:16px}table.t td,table.t th{border:1.5px solid var(--navy);padding:5px 9px}table.t th{background:var(--navy);color:#fff}
+.menu{border-left:6px solid var(--orange)}
+</style></head><body>
+
+<style>
+.vg{border:2px solid var(--navy);border-radius:8px;overflow:hidden;background:#fff}
+.vg .cap{padding:7px 10px;font-size:15px;line-height:1.25}.vg .hd{padding:5px 10px;font-weight:bold;font-size:15px;color:#fff}
+.hv{background:var(--green)}.hd2{background:var(--red)}.ho{background:var(--orange)}
+.doc{border:2px solid #555;background:#fff;padding:16px 20px;font-size:15.5px;position:relative}
+.doc h3{margin:0 0 6px;font-size:21px;color:var(--navy)}.stamp{position:absolute;top:12px;right:14px;border:2.5px solid var(--red);color:var(--red);font-weight:bold;padding:3px 10px;transform:rotate(4deg);font-size:14px;background:#fff}
+.pin{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;font-weight:bold;font-size:14px;align-items:center;justify-content:center;margin-left:4px}
+td.r,th.r{text-align:right}.tl{position:relative;height:74px;margin:6px 0}
+</style>
+<div class="fig" id="frise">
+ <div class="row">
+  <div class="b gr f1"><span class="n">1</span><b>Congé</b><br><small>Préavis en cours. Le loyer reste dû jusqu’à la fin du préavis ; le dépôt ne se déduit pas du dernier loyer.</small></div><div class="arr">➜</div>
+  <div class="b navy f1"><span class="n">2</span><b>Jour J : état des lieux de sortie et remise des clés</b><br><small>Point de départ du délai. Le locataire donne sa nouvelle adresse.</small></div><div class="arr">➜</div>
+  <div class="b ok f1"><span class="n">3</span><b>J + 1 mois</b><br><small>Date limite si l’état des lieux de sortie est <b>conforme</b> à celui d’entrée.</small></div><div class="arr">➜</div>
+  <div class="b wa f1"><span class="n">4</span><b>J + 2 mois</b><br><small>Date limite s’il y a des <b>différences</b> entre les deux états des lieux.</small></div></div>
+ <div class="down">▼</div>
+ <div class="row">
+  <div class="b no f1"><span class="n">5</span><b>Au-delà : majoration</b><br><small>10 % du loyer mensuel hors charges par mois de retard commencé (sauf adresse non communiquée).</small></div><div class="arr">➜</div>
+  <div class="b gr f1"><span class="n">6</span><b>Copropriété</b><br><small>Provision conservée (20 % du dépôt au plus) ; solde dans le mois qui suit l’approbation définitive des comptes.</small></div><div class="arr">➜</div>
+  <div class="b lt f1"><span class="n">7</span><b>Litige</b><br><small>Mise en demeure, démarche amiable (obligatoire jusqu’à 5 000 €), puis juge des contentieux de la protection.</small></div><div class="arr">➜</div>
+  <div class="b lt f1"><span class="n">8</span><b>3 ans</b><br><small>Délai pour agir, à compter du jour où le dépôt aurait dû être rendu.</small></div></div>
+ <div class="tag">Bail d’habitation, résidence principale (loi du 6 juillet 1989, art. 22) – source : Service-Public F31269</div>
+</div>
+
+<div class="fig" id="arbre">
+ <div class="b navy" style="text-align:center;font-size:19px"><b>Puis-je retenir cette somme sur le dépôt de garantie ?</b></div><div class="down">▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">1</span><b>La somme est-elle due au titre du bail ?</b><br><small>Loyer, charges, réparation locative, dégradation. Pas une pénalité, pas des frais de dossier, pas un forfait.</small></div><div class="arr">➜</div><div class="b no f2"><b>NON ✘ Retenue interdite</b><br><small>Restituer la somme.</small></div></div>
+ <div class="down">OUI ▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">2</span><b>S’il s’agit du logement : le désordre apparaît-il en comparant l’état des lieux d’entrée et celui de sortie ?</b><br><small>Même pièce, même élément, état différent.</small></div><div class="arr">➜</div><div class="b no f2"><b>NON ✘ Pas de retenue</b><br><small>Désordre déjà présent à l’entrée, ou non constaté à la sortie.</small></div></div>
+ <div class="down">OUI ▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">3</span><b>Le désordre est-il imputable au locataire ?</b><br><small>Ni vétusté, ni force majeure, ni vice de construction ou malfaçon, ni fait d’un tiers entré sans son accord.</small></div><div class="arr">➜</div><div class="b no f2"><b>NON ✘ À la charge du bailleur</b><br><small>Usure normale = vétusté.</small></div></div>
+ <div class="down">OUI ▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">4</span><b>Ai-je un justificatif du montant ?</b><br><small>Devis ou facture détaillé(e), décompte du compte locataire, décompte de charges.</small></div><div class="arr">➜</div><div class="b wa f2"><b>NON ⚠ Obtenir la pièce</b><br><small>Aucune retenue tant que le montant n’est pas justifié.</small></div></div>
+ <div class="down">OUI ▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">5</span><b>Ai-je tenu compte de l’ancienneté de l’élément ?</b><br><small>Grille de vétusté si le bail en prévoit une ; sinon appréciation au cas par cas, validée par le responsable.</small></div><div class="arr">➜</div><div class="b wa f2"><b>NON ⚠ Recalculer</b><br><small>Le locataire ne paie pas du neuf pour du vieux.</small></div></div>
+ <div class="down">OUI ▼</div>
+ <div class="b ok" style="text-align:center"><b>✔ Retenue possible</b>, pour le montant justifié, détaillée ligne par ligne dans le décompte de sortie, justificatifs joints.</div>
+</div>
+
+<div class="fig" id="grille">
+ <div class="b gr" style="margin-bottom:10px"><b>Lecture d’une grille de vétusté</b> – exemple : peinture, franchise 2 ans, durée de vie théorique 7 ans, abattement 20 % par an <small>(valeurs indicatives d’un accord collectif de bailleur social ; ce ne sont pas des durées légales)</small></div>
+ <svg width="1064" height="330" viewBox="0 0 1064 330" font-family="Carlito,Calibri,sans-serif">
+  <line x1="90" y1="40" x2="90" y2="260" stroke="#1B2A56" stroke-width="2"/><line x1="90" y1="260" x2="1020" y2="260" stroke="#1B2A56" stroke-width="2"/>
+  <g font-size="15" fill="#44505F"><text x="80" y="65" text-anchor="end">100 %</text><text x="80" y="105" text-anchor="end">80 %</text><text x="80" y="145" text-anchor="end">60 %</text><text x="80" y="185" text-anchor="end">40 %</text><text x="80" y="225" text-anchor="end">20 %</text><text x="80" y="265" text-anchor="end">0 %</text></g>
+  <g stroke="#C9D1DC" stroke-width="1"><line x1="90" y1="60" x2="1020" y2="60"/><line x1="90" y1="100" x2="1020" y2="100"/><line x1="90" y1="140" x2="1020" y2="140"/><line x1="90" y1="180" x2="1020" y2="180"/><line x1="90" y1="220" x2="1020" y2="220"/></g>
+  <rect x="90" y="60" width="200" height="200" fill="#FBE7E5" opacity=".7"/><rect x="290" y="60" width="500" height="200" fill="#FDEFD9" opacity=".7"/><rect x="790" y="60" width="230" height="200" fill="#E4F4EA" opacity=".8"/>
+  <polyline points="90,60 290,60 390,100 490,140 590,180 690,220 790,260 1020,260" fill="none" stroke="#1B2A56" stroke-width="4"/>
+  <g fill="#1B2A56"><circle cx="590" cy="180" r="8"/></g>
+  <g font-size="15" fill="#1F2933" text-anchor="middle"><text x="90" y="282">Pose</text><text x="190" y="282">1 an</text><text x="290" y="282">2 ans</text><text x="390" y="282">3 ans</text><text x="490" y="282">4 ans</text><text x="590" y="282" font-weight="bold">5 ans</text><text x="690" y="282">6 ans</text><text x="790" y="282">7 ans</text><text x="890" y="282">8 ans</text><text x="990" y="282">9 ans</text></g>
+  <g font-size="16" font-weight="bold" text-anchor="middle"><text x="190" y="88" fill="#B3261E">FRANCHISE</text><text x="540" y="88" fill="#B85C00">ABATTEMENT 20 % PAR AN</text><text x="905" y="88" fill="#1E7B45">FIN DE VIE</text></g>
+  <g font-size="14" text-anchor="middle" fill="#44505F"><text x="190" y="108">locataire : 100 %</text><text x="905" y="108">locataire : 0 %</text></g>
+  <text x="604" y="146" font-size="15" font-weight="bold" fill="#1B2A56">5 ans : 3 années d’abattement = 60 %</text><text x="604" y="165" font-size="15" fill="#1B2A56">reste à la charge du locataire : 40 %</text>
+  <text x="30" y="160" font-size="15" fill="#1B2A56" transform="rotate(-90 30 160)" text-anchor="middle">Part du coût imputable au locataire</text>
+  <text x="555" y="312" font-size="15" fill="#1B2A56" text-anchor="middle">Ancienneté de l’élément, comptée depuis sa pose ou sa mise en service (et non depuis l’entrée du locataire)</text>
+ </svg>
+ <div class="row" style="margin-top:6px"><div class="b lt f1" style="text-align:center"><b>Devis de remise en peinture : 891,00 €</b></div><div class="arr">×</div><div class="b wa f1" style="text-align:center"><b>(1 − 60 %) = 40 %</b></div><div class="arr">=</div><div class="b ok f1" style="text-align:center"><b>Retenue : 356,40 €</b></div></div>
+ <div class="tag">La grille ne s’applique que si le bail la prévoit et seulement en cas d’usage anormal ; l’usure normale reste à 100 % à la charge du bailleur.</div>
+</div>
+
+<div class="fig" id="vignettes">
+ <div class="b gr" style="margin-bottom:10px"><b>Illustrations pédagogiques dessinées</b> – ce ne sont pas des photographies. Elles montrent ce qu’il faut chercher sur les photos d’un état des lieux.</div>
+ <div class="row">
+  <div class="vg f1"><div class="hd hv">A · Peinture jaunie, traces de cadres</div>
+   <svg width="100%" viewBox="0 0 330 190"><rect width="330" height="190" fill="#EFE6C8"/><rect x="60" y="35" width="80" height="60" fill="#F7F1DC" stroke="#E0D6B4"/><rect x="190" y="50" width="60" height="80" fill="#F7F1DC" stroke="#E0D6B4"/><rect y="165" width="330" height="25" fill="#C9B79C"/><rect y="158" width="330" height="8" fill="#fff"/></svg>
+   <div class="cap"><b>Vétusté probable.</b> Teinte passée de façon uniforme, rectangles plus clairs derrière les cadres. Se demander : âge de la peinture ? état noté à l’entrée ?</div></div>
+  <div class="vg f1"><div class="hd hd2">B · Mur troué, taché, griffonné</div>
+   <svg width="100%" viewBox="0 0 330 190"><rect width="330" height="190" fill="#F4F1EA"/><circle cx="80" cy="60" r="7" fill="#444"/><circle cx="110" cy="52" r="4" fill="#444"/><circle cx="150" cy="70" r="9" fill="#333"/><ellipse cx="235" cy="85" rx="42" ry="26" fill="#8A5A2B" opacity=".55"/><path d="M40 125 q20 -25 40 0 t40 0 t40 0 t40 0" stroke="#C0392B" stroke-width="4" fill="none"/><rect y="165" width="330" height="25" fill="#C9B79C"/><rect y="158" width="330" height="8" fill="#fff"/></svg>
+   <div class="cap"><b>Dégradation possible.</b> Trous non rebouchés, tache localisée, dessins. Se demander : présents à l’entrée ? nombre et taille ? devis détaillé ? ancienneté de la peinture ?</div></div>
+  <div class="vg f1"><div class="hd ho">C · Angle noirci (moisissure)</div>
+   <svg width="100%" viewBox="0 0 330 190"><rect width="330" height="190" fill="#F4F1EA"/><path d="M0 0 h150 q-30 30 -70 40 q-40 20 -80 90 z" fill="#3D4A3D" opacity=".55"/><g fill="#2B332B" opacity=".7"><circle cx="30" cy="30" r="5"/><circle cx="55" cy="22" r="4"/><circle cx="22" cy="60" r="4"/><circle cx="70" cy="45" r="3"/><circle cx="40" cy="85" r="3"/><circle cx="95" cy="20" r="3"/></g><rect x="200" y="30" width="100" height="110" fill="#BFD8EE" stroke="#fff" stroke-width="6"/><rect y="165" width="330" height="25" fill="#C9B79C"/></svg>
+   <div class="cap"><b>Cause à établir.</b> Défaut d’aération par l’occupant, ou pont thermique, infiltration, ventilation absente ? Sans cause établie, pas de retenue.</div></div></div>
+ <div class="row" style="margin-top:12px">
+  <div class="vg f1"><div class="hd hv">D · Parquet terni dans le passage</div>
+   <svg width="100%" viewBox="0 0 330 190"><rect width="330" height="190" fill="#B98A55"/><g stroke="#8E6638" stroke-width="2"><line x1="0" y1="38" x2="330" y2="38"/><line x1="0" y1="76" x2="330" y2="76"/><line x1="0" y1="114" x2="330" y2="114"/><line x1="0" y1="152" x2="330" y2="152"/><line x1="110" y1="0" x2="110" y2="38"/><line x1="220" y1="38" x2="220" y2="76"/><line x1="80" y1="76" x2="80" y2="114"/><line x1="250" y1="114" x2="250" y2="152"/><line x1="150" y1="152" x2="150" y2="190"/></g><path d="M120 0 q50 95 30 190 h70 q20 -95 -30 -190 z" fill="#E6CFA8" opacity=".6"/></svg>
+   <div class="cap"><b>Vétusté probable.</b> Vernis usé là où l’on marche, sans entaille. Usage normal et prolongé.</div></div>
+  <div class="vg f1"><div class="hd hd2">E · Parquet brûlé, entaillé</div>
+   <svg width="100%" viewBox="0 0 330 190"><rect width="330" height="190" fill="#B98A55"/><g stroke="#8E6638" stroke-width="2"><line x1="0" y1="38" x2="330" y2="38"/><line x1="0" y1="76" x2="330" y2="76"/><line x1="0" y1="114" x2="330" y2="114"/><line x1="0" y1="152" x2="330" y2="152"/><line x1="110" y1="0" x2="110" y2="38"/><line x1="220" y1="38" x2="220" y2="76"/><line x1="80" y1="76" x2="80" y2="114"/><line x1="250" y1="114" x2="250" y2="152"/></g><ellipse cx="110" cy="95" rx="30" ry="20" fill="#1c1410"/><ellipse cx="110" cy="95" rx="42" ry="29" fill="none" stroke="#3b2a1c" stroke-width="5" opacity=".6"/><g stroke="#3b2a1c" stroke-width="4"><line x1="190" y1="50" x2="290" y2="80"/><line x1="200" y1="120" x2="300" y2="135"/><line x1="210" y1="150" x2="270" y2="175"/></g></svg>
+   <div class="cap"><b>Dégradation possible.</b> Brûlure et rayures profondes localisées. Vérifier l’état d’entrée, l’âge du parquet, le devis (ponçage local ou lames).</div></div>
+  <div class="vg f1"><div class="hd ho">F · Joints de baignoire noircis</div>
+   <svg width="100%" viewBox="0 0 330 190"><rect width="330" height="190" fill="#EAF2F6"/><g stroke="#C5D3DA" stroke-width="2"><line x1="0" y1="45" x2="330" y2="45"/><line x1="0" y1="90" x2="330" y2="90"/><line x1="66" y1="0" x2="66" y2="125"/><line x1="132" y1="0" x2="132" y2="125"/><line x1="198" y1="0" x2="198" y2="125"/><line x1="264" y1="0" x2="264" y2="125"/></g><rect y="125" width="330" height="65" fill="#fff" stroke="#C5D3DA"/><rect y="121" width="330" height="9" fill="#F5F5F0"/><path d="M0 125 h330" stroke="#3a3a32" stroke-width="6" stroke-dasharray="26 9 12 14 40 8"/></svg>
+   <div class="cap"><b>Selon le cas.</b> L’entretien des joints est locatif, mais un joint ancien se dégrade seul. Âge du joint ? simple nettoyage ou remplacement ?</div></div></div>
+ <div class="tag">Illustration pédagogique – dessin réalisé pour la formation. Une image ne suffit jamais : état initial, ancienneté et justificatifs décident.</div>
+</div>
+
+<div class="fig" id="edl">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <h3>États des lieux comparés – extrait (séjour)</h3>
+ <div style="margin-bottom:8px">Logement : appartement T2, 3ᵉ étage, 78800 Houilles · Locataire : M. Paul EXEMPLE · Entrée : 01/09/2021 · Sortie : 30/09/2026</div>
+ <table class="t"><tr><th style="width:17%">Élément</th><th style="width:27%">Entrée (01/09/2021)</th><th style="width:31%">Sortie (30/09/2026)</th><th>Lecture du gestionnaire</th></tr>
+ <tr><td>Murs – peinture</td><td>Peinture blanche <b>neuve</b> (facture du 20/08/2021)</td><td>Dessins au feutre sur 2 m², 6 trous de chevilles non rebouchés<span class="pin">1</span></td><td>Différence imputable ; peinture âgée de 5 ans : vétusté à appliquer</td></tr>
+ <tr><td>Sol – parquet</td><td>Bon état, <b>micro-rayures d’usage</b></td><td>État d’usage, vernis terni dans le passage<span class="pin">2</span></td><td>Usure normale : aucune retenue</td></tr>
+ <tr><td>Fenêtre</td><td>Bon état</td><td>Vitre fêlée (vantail gauche)<span class="pin">3</span></td><td>Réparation locative ; demander la cause (tempête ? choc ?)</td></tr>
+ <tr><td>Radiateur</td><td><b>Robinet grippé</b> signalé</td><td>Robinet grippé<span class="pin">4</span></td><td>Déjà noté à l’entrée : aucune retenue</td></tr>
+ <tr><td>Clés</td><td>3 clés, 1 badge</td><td>3 clés, <b>0 badge</b><span class="pin">5</span></td><td>Badge à facturer sur justificatif</td></tr>
+ <tr><td>Compteurs</td><td>Eau 124 m³ · Élec. 10 482 kWh</td><td>Eau 391 m³ · Élec. 23 907 kWh<span class="pin">6</span></td><td>Index utiles à la régularisation des charges</td></tr></table>
+ <div style="margin-top:8px;font-size:14px">Nouvelle adresse du locataire : 12 rue des Exemples, 78500 Sartrouville<span class="pin">7</span> · Signatures des deux parties (fictives)</div></div>
+</div>
+
+<div class="fig" id="devis">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <h3>DEVIS n° D-2026-0000</h3>
+ <div class="row" style="margin-bottom:8px"><div class="f1"><b>Peinture Démo SARL</b> (entreprise fictive)<br>1 rue du Modèle, 78000 Ville-Exemple<br>SIREN 000 000 000<span class="pin">1</span></div><div class="f1"><b>Client :</b> Agence Exemple, pour le compte de Mme Bailleur FICTIF<br><b>Chantier :</b> appartement T2, 3ᵉ étage, Houilles<span class="pin">2</span><br><b>Date :</b> 06/10/2026<span class="pin">3</span></div></div>
+ <table class="t"><tr><th>Désignation</th><th class="r">Qté</th><th class="r">Prix unitaire HT</th><th class="r">Total HT</th></tr>
+ <tr><td>Séjour : rebouchage de 6 trous, ponçage, sous-couche<span class="pin">4</span></td><td class="r">1</td><td class="r">90,00</td><td class="r">90,00</td></tr>
+ <tr><td>Séjour : peinture acrylique blanche, 2 couches, murs</td><td class="r">36 m²</td><td class="r">20,00</td><td class="r">720,00</td></tr>
+ <tr><td colspan="3" class="r">Total HT</td><td class="r">810,00</td></tr><tr><td colspan="3" class="r">TVA 10 %<span class="pin">5</span></td><td class="r">81,00</td></tr><tr><td colspan="3" class="r"><b>Total TTC</b></td><td class="r"><b>891,00</b></td></tr></table></div>
+</div>
+
+<div class="fig" id="decompte">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <h3>Décompte de sortie – restitution du dépôt de garantie</h3>
+ <div style="margin-bottom:8px"><b>Agence Exemple</b> (fictive) · Locataire : M. Paul EXEMPLE · Logement : T2, Houilles · Bail du 01/09/2021 · Clés remises le 30/09/2026<span class="pin">1</span> · Décompte établi le 20/10/2026</div>
+ <table class="t"><tr><th>Libellé</th><th>Justificatif joint</th><th class="r">En votre faveur</th><th class="r">À votre charge</th></tr>
+ <tr><td>Dépôt de garantie versé le 01/09/2021<span class="pin">2</span></td><td>Bail, art. « dépôt de garantie »</td><td class="r">820,00</td><td></td></tr>
+ <tr><td>Solde du compte locataire au 30/09/2026<span class="pin">3</span></td><td>Extrait de compte</td><td></td><td class="r">0,00</td></tr>
+ <tr><td>Peinture du séjour : devis 891,00 € × 40 % (vétusté 60 %)<span class="pin">4</span></td><td>États des lieux, devis D-2026-0000, grille annexée au bail</td><td></td><td class="r">356,40</td></tr>
+ <tr><td>Badge d’accès non restitué</td><td>Facture du syndic</td><td></td><td class="r">45,00</td></tr>
+ <tr><td>Provision pour charges de copropriété 2026 (20 % du dépôt)<span class="pin">5</span></td><td>Loi du 6 juillet 1989, art. 22</td><td></td><td class="r">164,00</td></tr>
+ <tr><td><b>Totaux</b></td><td></td><td class="r"><b>820,00</b></td><td class="r"><b>565,40</b></td></tr>
+ <tr><td colspan="2"><b>Somme restituée par virement le 20/10/2026</b><span class="pin">6</span></td><td class="r" colspan="2"><b>254,60 €</b></td></tr></table>
+ <div style="margin-top:8px;font-size:14px">La provision de 164,00 € sera régularisée dans le mois qui suit l’approbation des comptes de la copropriété.<span class="pin">7</span></div></div>
+</div>
+</body></html>
