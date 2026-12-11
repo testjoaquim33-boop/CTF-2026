@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+:root{--navy:#1B2A56;--blue:#2E6DB4;--light:#DCEBFA;--grey:#F2F4F7;--mid:#C9D1DC;--green:#1E7B45;--greenbg:#E4F4EA;--red:#B3261E;--redbg:#FBE7E5;--orange:#B85C00;--orangebg:#FDEFD9}
+*{box-sizing:border-box}body{margin:0;font-family:Carlito,Calibri,'Liberation Sans',sans-serif;color:#1F2933;background:#fff}
+.fig{width:1100px;padding:18px;background:#fff;margin-bottom:40px}
+.tag{font-size:13px;color:#5A6675;font-style:italic;margin-top:8px;text-align:right}
+.b{border:2px solid var(--navy);border-radius:8px;padding:10px 12px;background:#fff;font-size:17px;line-height:1.25}
+.b h4{margin:0 0 4px;font-size:18px;color:var(--navy)}.b small{font-size:14px;color:#44505F}
+.navy{background:var(--navy);color:#fff;border-color:var(--navy)}.navy h4,.navy small{color:#fff}
+.lt{background:var(--light);border-color:var(--blue)}.gr{background:var(--grey);border-color:var(--mid)}
+.ok{background:var(--greenbg);border-color:var(--green)}.no{background:var(--redbg);border-color:var(--red)}.wa{background:var(--orangebg);border-color:var(--orange)}
+.row{display:flex;gap:12px;align-items:stretch}.col{display:flex;flex-direction:column;gap:10px}.f1{flex:1}.f2{flex:2}.f3{flex:3}
+.arr{font-size:30px;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:bold;min-width:34px}
+.down{text-align:center;font-size:26px;color:var(--blue);line-height:1;font-weight:bold}
+.n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;font-size:15px;align-items:center;justify-content:center;margin-right:6px}
+.navy .n{background:#fff;color:var(--navy)}
+.k{display:inline-block;border:1.5px solid #555;border-bottom-width:3px;border-radius:5px;padding:1px 8px;font-family:'DejaVu Sans Mono',monospace;font-size:14px;background:#fff;color:#111}
+ul{margin:4px 0 0 18px;padding:0}li{margin:1px 0;font-size:15.5px}
+table.t{border-collapse:collapse;width:100%;font-size:16px}table.t td,table.t th{border:1.5px solid var(--navy);padding:5px 9px}table.t th{background:var(--navy);color:#fff}
+.menu{border-left:6px solid var(--orange)}
+</style></head><body>
+
+<!-- 1. Écran d'accueil -->
+<div class="fig" id="accueil">
+ <div class="b gr" style="padding:8px">
+  <div class="row" style="margin-bottom:8px"><div class="b navy f1"><span class="n">4</span><b>Partie supérieure</b> — Espace client · menu <b>Paramètres</b> (Préférences et administration, Préférences utilisateur, Ouvrir le répertoire de travail, Trouver une variable) · Le Store · rubriques de l’Organiseur (créer un événement, historique, planning…)</div></div>
+  <div class="row">
+   <div class="col f1"><div class="b lt menu" style="min-height:300px"><span class="n">1</span><h4 style="display:inline">Partie gauche</h4>
+     <ul><li><b>A. Module courant</b> et pictogramme de changement de module</li><li><b>B. Menus</b> : un clic ouvre / ferme ; le menu ouvert change de couleur ; une flèche signale les sous-menus</li><li><b>C. Logo Crypto</b> : service commercial, supports en ligne, hotline</li></ul>
+     <div style="margin-top:10px;font-size:14.5px">Menus du module Gérance visibles sur les captures officielles : FICHIERS DE BASE · COMPTABILITÉ · LOCATAIRE · PROPRIÉTAIRE · SCI · NÉGOCIATEUR · STATISTIQUES</div></div></div>
+   <div class="col f2"><div class="b" style="min-height:300px"><span class="n">2</span><h4 style="display:inline">Partie centrale — les raccourcis</h4>
+     <div style="font-size:15px;margin:6px 0">Bouton <b>simple</b> = un traitement ou une liste. Bouton <b>multiple</b> = une palette de raccourcis. 16 boutons simples par module (jusqu’à 128 raccourcis en boutons multiples).</div>
+     <div style="font-size:14px;color:#44505F;margin-bottom:4px">Accès haut</div>
+     <div class="row" style="gap:6px;flex-wrap:wrap"><div class="b lt" style="width:23.5%;font-size:14px;text-align:center">Nouveau mandat</div><div class="b lt" style="width:23.5%;font-size:14px;text-align:center">Nouveau locataire</div><div class="b lt" style="width:23.5%;font-size:14px;text-align:center">Nouveau lot</div><div class="b lt" style="width:23.5%;font-size:14px;text-align:center">Taxe foncière</div></div>
+     <div style="font-size:14px;color:#44505F;margin:8px 0 4px">Accès bas</div>
+     <div class="row" style="gap:6px"><div class="b gr f1" style="font-size:14px;text-align:center">(raccourci)</div><div class="b gr f1" style="font-size:14px;text-align:center">(raccourci)</div><div class="b gr f1" style="font-size:14px;text-align:center">(raccourci)</div><div class="b gr f1" style="font-size:14px;text-align:center">(raccourci)</div></div>
+     <div style="font-size:14px;margin-top:8px">Les 4 raccourcis nommés existent dans l’aide officielle ; leur présence sur <u>votre</u> écran dépend de la personnalisation de votre poste.</div></div></div>
+   <div class="col f1"><div class="b lt"><span class="n">3</span><h4 style="display:inline">Partie droite</h4><ul><li><b>Mes rendez-vous</b> : RDV à venir, double-clic pour modifier</li><li><b>Mes alarmes</b> : seules les alarmes à échéance ; double-clic sur le titre pour traiter</li></ul></div>
+    <div class="b wa"><span class="n">5</span><b>Palette <span class="k">F2</span></b><br><small>Toujours visible : nouveaux e-mails, « à traiter », « pour contrôle », « pour info », post-it.</small></div></div>
+  </div></div>
+ <div class="tag">Schéma pédagogique reconstitué d’après l’article officiel « L’écran d’accueil [F10] » (aide.crypto.fr) — ce n’est pas une capture d’écran.</div>
+</div>
+
+<!-- 2. Modules -->
+<div class="fig" id="modules">
+ <div class="b navy" style="text-align:center;font-size:20px"><b>La Solution Crypto (LSC)</b> — une base de données unique partagée par tous les modules</div><div class="down">▼</div>
+ <div class="row"><div class="b ok f1"><h4>Gérance <span class="k">CTRL+1</span></h4><small>Gestion locative et comptabilité mandants. <b>Votre module de travail.</b><br>Additionnels : Répartition de charges, SCI, lecteur de chèques.</small></div>
+  <div class="b f1"><h4>Syndic <span class="k">CTRL+2</span></h4><small>Copropriétés : budget, appels de fonds, répartition, assemblées générales.</small></div>
+  <div class="b f1"><h4>Transaction <span class="k">CTRL+3</span></h4><small>Ventes et locations, publication des annonces.</small></div></div>
+ <div class="row" style="margin-top:10px"><div class="b f1"><h4>Saisonnier <span class="k">CTRL+4</span></h4><small>Réservations, planning, comptabilité de l’activité.</small></div>
+  <div class="b lt f1"><h4>Comptabilité générale <span class="k">CTRL+5</span></h4><small>Comptabilité de l’agence ; reçoit les écritures des comptabilités auxiliaires (honoraires).</small></div>
+  <div class="b lt f1"><h4>Organiseur <span class="k">CTRL+6</span></h4><small>Événements, courriers, e-mails, planning, alarmes, historique des tiers.</small></div></div>
+ <div class="down">▼</div>
+ <div class="row"><div class="b gr f1"><b>Applications tablette</b><br><small>EDL (état des lieux), MDG (mandat de gestion), VTI (visite technique d’immeuble), MyCo</small></div><div class="b gr f1"><b>Extranet Crypto</b><br><small>Propriétaires, locataires, copropriétaires : comptes, documents, paiement, tickets</small></div><div class="b gr f1"><b>Services</b><br><small>BPO System (traitement des factures), hébergement, externalisation de courriers, Store</small></div></div>
+ <div class="tag">Sources : catalogue produits Crypto et article « L’écran d’accueil [F10] ». Raccourcis de changement de module disponibles à partir de la version 6.0.1 (touche Pomme sur Mac).</div>
+</div>
+
+<!-- 3. Fichiers de base -->
+<div class="fig" id="fichiers">
+ <div class="row"><div class="b navy f1"><span class="n">1</span><b>TIERS</b> <span class="k">F8</span><br><small>Identité + correspondants (propriétaire, locataire, fournisseur, garant…). Une « casquette » précise son rôle.</small></div><div class="arr">➜</div>
+  <div class="b lt f1"><span class="n">2</span><b>COMPTE</b><br><small>Rattaché à une <b>entité comptable</b> (ex. G001). Numéro et libellé calculés automatiquement.<br>Ex. officiels : 411ALOXECO (propriétaire), 81MATIGNON (locataire).</small></div><div class="arr">➜</div>
+  <div class="b lt f1"><span class="n">3</span><b>MANDAT DE GESTION</b><br><small>N° de mandat, durée, honoraires, compte analytique des provisions.<br>Se crée depuis la fiche LOT (onglet Gérance) ou l’assistant.</small></div></div>
+ <div class="down" style="text-align:right;padding-right:160px">▼</div>
+ <div class="row"><div class="b ok f1"><span class="n">6</span><b>LOCATAIRE</b><br><small>Bail, quittancement permanent / provisoire, révision (indice), dépôt de garantie, garants, GLI, assurance.</small></div><div class="arr">⬅</div>
+  <div class="b f1"><span class="n">5</span><b>LOT</b><br><small>Code physique (immeuble / n° RCP) et code gestion (immeuble / n° plan). État locatif : libre, loué, libérable le…</small></div><div class="arr">⬅</div>
+  <div class="b f1"><span class="n">4</span><b>IMMEUBLE</b><br><small>Adresse reprise par défaut sur le lot. Obligatoire sauf en Transaction.</small></div></div>
+ <div class="b gr" style="margin-top:12px;font-size:15.5px"><b>Lecture :</b> on ne peut pas créer un locataire sans lot, ni rattacher un mandat à un lot sans propriétaire. L’assistant « Nouveau mandat » crée 1 → 5 en un seul écran ; l’assistant « Nouveau locataire » crée 1, 2 et 6 à partir d’un lot existant.</div>
+ <div class="tag">Schéma pédagogique établi d’après les articles officiels « Nouveau(x) mandat, locataire et/ou lot » et « LOT – onglet lot ».</div>
+</div>
+
+<!-- 4. Arbre fiabilité -->
+<div class="fig" id="arbre">
+ <div class="b navy" style="text-align:center;font-size:19px"><b>Je dois réaliser une manipulation dans LSC que je ne connais pas</b></div><div class="down">▼</div>
+ <div class="b lt" style="text-align:center"><b>La procédure figure-t-elle dans cette fiche avec le statut « ✔ VÉRIFIÉ » ?</b></div>
+ <div class="row" style="margin-top:8px"><div class="col f1"><div class="down">OUI ▼</div><div class="b ok"><b>Vérifier la version et le paramétrage</b><br><small>La barre de titre affiche la version (ex. « La Solution Crypto – 6.2b4 – Module Gérance »). La fonction existe-t-elle dans votre version ? L’option est-elle activée en administration ?</small></div><div class="down">▼</div><div class="b ok"><b>Appliquer la procédure</b>, puis contrôler le résultat dans le compte concerné.</div></div>
+  <div class="col f1"><div class="down">NON ▼</div><div class="b wa"><b>Chercher dans l’aide officielle</b><br><small>Bouton « Aide » de l’écran, logo Crypto &gt; supports en ligne, ou aide.crypto.fr.</small></div><div class="down">▼</div><div class="b wa"><b>Toujours rien ?</b> Demander la procédure interne à votre responsable ou à l’assistance Crypto.<br><small>Ne jamais « essayer pour voir » sur une base réelle : une écriture validée a des conséquences comptables.</small></div></div>
+  <div class="col f1"><div class="down">Doute sur les droits ▼</div><div class="b no"><b>Menu absent ou grisé ?</b><br><small>C’est probablement un droit utilisateur ou un mot de passe d’administration. Ne pas contourner : demander à l’administrateur.</small></div><div class="down">▼</div><div class="b gr"><b>Noter la réponse obtenue</b> dans la zone « À compléter » de cette fiche pour enrichir votre classeur.</div></div></div>
+ <div class="tag">Arbre de décision pédagogique — bonne pratique professionnelle, non une règle de l’éditeur.</div>
+</div>
+
+<!-- 5. Code indice -->
+<div class="fig" id="indice">
+ <div class="row" style="justify-content:center;gap:6px">
+  <div class="b navy" style="font-size:54px;font-family:'DejaVu Sans Mono';padding:6px 22px">17</div><div class="b lt" style="font-size:54px;font-family:'DejaVu Sans Mono';padding:6px 22px">2</div><div class="b ok" style="font-size:54px;font-family:'DejaVu Sans Mono';padding:6px 22px">L</div>
+  <div class="arr">=</div><div class="b gr" style="font-size:22px;display:flex;align-items:center"><b>IRL du 2ᵉ trimestre 2017</b></div></div>
+ <div class="row" style="margin-top:12px"><div class="b navy f1"><b>Caractères 1 et 2</b><br><small>Année de référence</small></div><div class="b lt f1"><b>Caractère 3</b><br><small>Trimestre de référence (1 à 4)</small></div><div class="b ok f2"><b>Caractère 4 — type d’indice</b><br><small>L’aide officielle cite les lettres <b>T, L, C, A</b>. Seule la correspondance <b>L = IRL</b> y est démontrée par l’exemple « 172L ». Vérifiez les autres lettres dans la liste des indices de votre base.</small></div></div>
+ <div class="tag">Source : article officiel « Liste des indices de révision » (aide.crypto.fr). Respecter cette codification est indispensable pour que « Vérifier les nouveaux indices » fonctionne.</div>
+</div>
+
+<!-- 6. Remboursement DG -->
+<div class="fig" id="dg">
+ <div class="row"><div class="b navy f1"><span class="n">0</span><b>Paramétrage</b><br><small>Configuration gérance &gt; onglet « Remboursement DG » : journal des refacturations, grille des retenues.</small></div><div class="arr">➜</div>
+ <div class="b lt f1"><span class="n">1</span><b>Menu LOCATAIRE &gt; Remboursement des DG</b><br><small>Liste des locataires en préavis ou partis dont le DG ≠ 0. Sélection.</small></div><div class="arr">➜</div>
+ <div class="b lt f1"><span class="n">2</span><b>Double-clic sur « A Rembourser »</b><br><small>Ouvre l’assistant en 3 étapes.</small></div></div>
+ <div class="down">▼</div>
+ <div class="row"><div class="b f1"><b>A – Constatation DG</b><br><small>Vérifier / corriger le montant du dépôt.</small></div><div class="arr">➜</div><div class="b f1"><b>B – Retenues</b><br><small>DG repris en négatif (crédit locataire) ; lignes de retenues avec « + » ; case « Solde remboursable » ; journal et date.</small></div><div class="arr">➜</div><div class="b f1"><b>C – Nouvelle adresse</b><br><small>Adresse de réexpédition, date de départ, puis « Valider ».</small></div></div>
+ <div class="down">▼</div>
+ <div class="row"><div class="b ok f1"><span class="n">3</span><b>Bouton « Valider » de la liste</b><br><small>Déclenche la comptabilisation des retenues ; compensation éventuelle de la dette par le journal OD.</small></div><div class="arr">➜</div>
+ <div class="b ok f1"><span class="n">4</span><b>Courriers proposés</b><br><small>Départ fiscal, départ CAF (si allocataire), remboursement DG.</small></div><div class="arr">➜</div>
+ <div class="b ok f1"><span class="n">5</span><b>Module de paiement</b><br><small>« Sélection des locataires et co-locataires créditeurs partis et remboursables » : le remboursement effectif.</small></div></div>
+ <div class="tag">Schéma établi d’après l’article officiel « Remboursement de D.G. » (fonction disponible à partir de la version 6.0.7).</div>
+</div>
+
+<!-- 7. Cycle -->
+<div class="fig" id="cycle">
+ <div class="row"><div class="col f1"><div class="b navy" style="text-align:center"><b>CYCLE LOCATAIRE</b></div>
+   <div class="b lt"><span class="n">1</span>Fichiers de base à jour (entrées, préavis, départs)</div><div class="b lt"><span class="n">2</span>Révision de loyer · Préparation du quittancement</div><div class="b lt"><span class="n">3</span>Appel de loyers → journal de quittancement · Avis d’échéance et quittances</div><div class="b lt"><span class="n">4</span>Encaissements (chèque, virement, espèces, prélèvement) · bordereaux de remise</div><div class="b lt"><span class="n">5</span>Impayés et relances des locataires en retard</div></div>
+  <div class="col f1"><div class="b navy" style="text-align:center"><b>CYCLE PROPRIÉTAIRE</b></div>
+   <div class="b ok"><span class="n">6</span>Factures fournisseurs : saisie et paiement</div><div class="b ok"><span class="n">7</span>Calcul d’honoraires (gestion, GLI, forfaitaires, location) → journal d’honoraires</div><div class="b ok"><span class="n">8</span>Paiement des propriétaires</div><div class="b ok"><span class="n">9</span>Relevés de gérance · autres éditions (rapport annuel, situation locative)</div><div class="b ok"><span class="n">10</span>Facturation des honoraires (v6.2.12 et +)</div></div>
+  <div class="col f1"><div class="b navy" style="text-align:center"><b>CONTRÔLES COMPTABLES</b></div>
+   <div class="b wa"><span class="n">11</span>Rapprochement bancaire (manuel ou fichier CAMT 053)</div><div class="b wa"><span class="n">12</span>Lettrage des comptes (locataires, fournisseurs)</div><div class="b wa"><span class="n">13</span>Balance des mandants · pointe · liasse (balance, grand livre, journaux)</div><div class="b wa"><span class="n">14</span>Diagnostic comptable</div><div class="b wa"><span class="n">15</span>Archivage de la période · clôture des comptes</div></div></div>
+ <div class="b gr" style="margin-top:10px;font-size:15.5px"><b>Traitements annuels :</b> régularisation des charges (lots isolés ou immeuble) · taxe foncière et T.O.M. · revenus fonciers · gestion de la PNO.</div>
+ <div class="tag">Enchaînement reconstitué d’après le programme officiel des 12 sessions de formation « Module Gérance » (Crypto, NDA 41540063654). L’ordre exact appliqué dans votre agence relève de ses procédures internes.</div>
+</div>
+
+<!-- 8. Carte des menus -->
+<div class="fig" id="menus">
+ <div class="b navy" style="text-align:center;font-size:19px"><b>MODULE GÉRANCE — menus de la partie gauche de l’écran d’accueil</b></div>
+ <div class="row" style="margin-top:10px">
+  <div class="col f1"><div class="b lt menu"><h4>FICHIERS DE BASE</h4><small>Contenu non visible sur les captures officielles. L’aide indique que ces listes sont « accessibles depuis le menu fichier » :</small><ul><li>Immeubles</li><li>Lots</li><li>Mandats de gestion</li><li>Locataires</li><li>Indices de révision</li></ul></div>
+   <div class="b lt menu"><h4>COMPTABILITÉ</h4><small>Options citées par l’aide :</small><ul><li>Consultation de comptes</li><li>Listes : écritures, comptes, journaux, entités, plan comptable de base, produits, comptes analytiques</li><li>Rapprochement bancaire (bouton AUTO : fichier CAMT 053)</li><li>Brouillard d’encaissement</li></ul></div>
+   <div class="b gr menu"><h4>SCI · NÉGOCIATEUR · STATISTIQUES</h4><small>Contenu non documenté publiquement (sauf SCI : « Revenus fonciers : calcul »).</small></div></div>
+  <div class="col f1"><div class="b ok menu"><h4>LOCATAIRE <small>(capture officielle, v6.2)</small></h4><ul><li>Révision de loyer</li><li>Préparation du quittancement</li><li>Suivi du quittancement</li><li><b>Appel de loyers</b></li><li><b>Avis d’échéance et Quittance</b></li><li>Journal du quittancement</li><li>Quittancement par date / par propriétaire</li><li>Bordereau assurance locative</li><li>Bordereau vacance locative</li><li>Bordereau GRL Gestion · GRL 2</li><li>Enregistrement des préavis / d’un préavis</li><li>Validation des départs / d’un départ</li><li>Suivi des dépôts de garantie</li><li><b>Remboursement des DG</b></li><li>Régularisation des charges</li><li>Régularisation des lots isolés</li><li>Refacturation des charges <small>(v6.3.3 et +)</small></li></ul></div></div>
+  <div class="col f1"><div class="b ok menu"><h4>PROPRIÉTAIRE <small>(capture officielle, v6.3)</small></h4><ul><li><b>Calcul d’honoraires</b></li><li>Calcul d’honoraires location</li><li>Honoraires à calculer</li><li>Annulation calcul honoraires</li><li>Facturation des honoraires</li><li>Brouillard de dépenses</li></ul><small style="display:block;margin-top:8px">Autres options citées par l’aide dans ce menu :</small><ul><li>Taxe foncière</li><li>Revenus fonciers : calcul / édition</li><li>Éditer situation locative</li></ul></div>
+   <div class="b wa"><b>Attention</b><br><small>La liste varie selon la version, les modules achetés et vos droits. Les entrées situées sous « Brouillard de dépenses » (paiement des propriétaires, relevés de gérance…) ne sont pas visibles sur les captures publiques : relevez-les sur votre poste.</small></div></div></div>
+ <div class="tag">Carte établie exclusivement d’après les captures d’écran et articles officiels d’aide.crypto.fr — ce n’est pas une capture d’écran.</div>
+</div>
+
+<!-- 9. Écritures documentées -->
+<div class="fig" id="ecritures">
+ <div class="row"><div class="b f1"><h4>A. Calcul d’honoraires de gestion — module Gérance, journal HO</h4>
+   <table class="t"><tr><th>Compte</th><th>Débit</th><th>Crédit</th></tr><tr><td>Compte propriétaire (411xxx)</td><td style="text-align:right">52,56</td><td></td></tr><tr><td>Compte d’honoraires (47xxx)</td><td></td><td style="text-align:right">52,56</td></tr></table>
+   <small>Si « TVA séparée » est cochée en administration : deux lignes (HT 43,80 + TVA 8,76) sur le compte propriétaire.</small></div>
+  <div class="b lt f1"><h4>B. Facture d’honoraires — module Comptabilité générale, journal de vente</h4>
+   <table class="t"><tr><th>Compte</th><th>Débit</th><th>Crédit</th></tr><tr><td>411xx (client)</td><td style="text-align:right">52,56</td><td></td></tr><tr><td>7xxx (produit, selon le code produit)</td><td></td><td style="text-align:right">43,80</td></tr><tr><td>4457 (TVA collectée)</td><td></td><td style="text-align:right">8,76</td></tr></table>
+   <small>Facultatif : uniquement si l’agence possède le module de comptabilité générale.</small></div></div>
+ <div class="row" style="margin-top:10px"><div class="b f1"><h4>C. Taxe foncière et T.O.M. — journal OD</h4>
+   <table class="t"><tr><th>Compte propriétaire</th><th>Débit</th><th>Crédit</th></tr><tr><td>Taxe foncière hors TOM (code 3T.F.)</td><td style="text-align:right">1 004,00</td><td></td></tr><tr><td>TOM (code 32TOMP)</td><td style="text-align:right">498,00</td><td></td></tr><tr><td>Total TF payée par le propriétaire (code 99)</td><td></td><td style="text-align:right">1 502,00</td></tr></table>
+   <small>Effet nul sur le solde du propriétaire ; sert aux revenus fonciers. Côté locataire : une ligne <b>provisoire</b> de quittancement « TOM » (code 32TOM), appelée au prochain appel de loyer, au prorata s’il y a eu plusieurs locataires.</small></div>
+  <div class="b lt f1"><h4>D. Remboursement de dépôt de garantie</h4>
+   <table class="t"><tr><th>Compte locataire</th><th>Débit</th><th>Crédit</th></tr><tr><td>DG repris en négatif (ex. « 19P DG reversé »)</td><td></td><td style="text-align:right">500,00</td></tr><tr><td>Retenue (ex. « 3EDLL Honos. état des lieux Loc. »)</td><td style="text-align:right">50,00</td><td></td></tr><tr><td><b>Solde après quittancement</b></td><td></td><td style="text-align:right"><b>+450,00</b></td></tr></table>
+   <small>Journal et date choisis à l’étape « Retenues » (QP sur la capture officielle). Compensation d’une dette éventuelle : écritures automatiques par le journal OD.</small></div></div>
+ <div class="b wa" style="margin-top:10px;font-size:15.5px"><b>E. Trop-perçu locataire :</b> crédité au propriétaire « puis immédiatement extourné » vers un compte 47xxx dédié, réaffecté au calcul d’honoraires ou à l’appel de loyer selon le paramétrage. <b>Les numéros de comptes, codes fiscalité et journaux réels dépendent du plan comptable et du paramétrage de votre agence.</b></div>
+ <div class="tag">Montants A et B : exemple pédagogique fictif (honoraires 6 % HT sur 730,00 € encaissés, TVA 20 %). Montants C et D : repris des captures officielles. Schémas d’écritures : aide.crypto.fr.</div>
+</div>
+</body></html>
