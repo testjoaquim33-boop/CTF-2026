@@ -68,16 +68,16 @@ function box(kind, title, body) {
 function table(headRow, rows, widths, o = {}) {
   const tot = widths.reduce((a, b) => a + b, 0); const cw = widths.map(w => Math.round(w * W / tot)); cw[cw.length - 1] += W - cw.reduce((a, b) => a + b, 0);
   const size = o.size || 19;
-  const mk = (v, i, isHead, zebra, fill) => new TableCell({ width: { size: cw[i], type: WidthType.DXA }, borders: cellBorder(), verticalAlign: VerticalAlign.TOP,
+  const mk = (v, i, isHead, zebra, fill, kn) => new TableCell({ width: { size: cw[i], type: WidthType.DXA }, borders: cellBorder(), verticalAlign: VerticalAlign.TOP,
     margins: { top: 50, bottom: 50, left: 80, right: 80 },
     shading: { type: ShadingType.CLEAR, color: 'auto', fill: isHead ? C.navy : (fill || (zebra ? C.grey : C.white)) },
-    children: isHead ? [new Paragraph({ children: [new TextRun({ text: String(v), font: FONT, size, bold: true, color: C.white })], spacing: { before: 0, after: 0 } })]
-      : (typeof v === 'string' ? [new Paragraph({ children: rich(v, { size, bold: o.boldFirst && i === 0 }), spacing: { before: 0, after: 0 } })] : toParas(v, size)) });
+    children: isHead ? [new Paragraph({ children: [new TextRun({ text: String(v), font: FONT, size, bold: true, color: C.white })], spacing: { before: 0, after: 0 }, keepNext: !!o.keep })]
+      : (typeof v === 'string' ? [new Paragraph({ children: rich(v, { size, bold: o.boldFirst && i === 0 }), spacing: { before: 0, after: 0 }, keepNext: kn })] : toParas(v, size)) });
   const FILL = { V: C.greenBg, R: C.redBg, O: C.orangeBg, B: C.light };
   return [new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: cw, layout: TableLayoutType.FIXED, rows: [
     new TableRow({ tableHeader: true, cantSplit: true, children: headRow.map((v, i) => mk(v, i, true)) }),
     ...rows.map((r, ri) => { let fill; let cells = r; if (!Array.isArray(r)) { fill = FILL[r.fill]; cells = r.cells; }
-      return new TableRow({ cantSplit: true, children: cells.map((v, i) => mk(v, i, false, ri % 2 === 1, fill && i === (o.fillCol ?? 0) ? fill : undefined)) }); })] }), sp(140)];
+      return new TableRow({ cantSplit: true, children: cells.map((v, i) => mk(v, i, false, ri % 2 === 1, fill && i === (o.fillCol ?? 0) ? fill : undefined, !!o.keep && ri < rows.length - 1)) }); })] }), sp(140)];
 }
 // Fiche de procédure en 15 points (structure D de la demande)
 const PROC = ['Objectif', 'Conditions préalables', 'Documents nécessaires', 'Chemin d’accès dans LSC', 'Boutons à utiliser', 'Champs à renseigner', 'Étapes détaillées',

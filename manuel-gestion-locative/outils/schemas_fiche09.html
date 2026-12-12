@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+:root{--navy:#1B2A56;--blue:#2E6DB4;--light:#DCEBFA;--grey:#F2F4F7;--mid:#C9D1DC;--green:#1E7B45;--greenbg:#E4F4EA;--red:#B3261E;--redbg:#FBE7E5;--orange:#B85C00;--orangebg:#FDEFD9}
+*{box-sizing:border-box}body{margin:0;font-family:Carlito,Calibri,'Liberation Sans',sans-serif;color:#1F2933;background:#fff}
+.fig{width:1100px;padding:18px;background:#fff;margin-bottom:40px}
+.tag{font-size:13px;color:#5A6675;font-style:italic;margin-top:8px;text-align:right}
+.b{border:2px solid var(--navy);border-radius:8px;padding:10px 12px;background:#fff;font-size:17px;line-height:1.25}
+.b h4{margin:0 0 4px;font-size:18px;color:var(--navy)}.b small{font-size:14px;color:#44505F}
+.navy{background:var(--navy);color:#fff;border-color:var(--navy)}.navy h4,.navy small{color:#fff}
+.lt{background:var(--light);border-color:var(--blue)}.gr{background:var(--grey);border-color:var(--mid)}
+.ok{background:var(--greenbg);border-color:var(--green)}.no{background:var(--redbg);border-color:var(--red)}.wa{background:var(--orangebg);border-color:var(--orange)}
+.row{display:flex;gap:12px;align-items:stretch}.col{display:flex;flex-direction:column;gap:10px}.f1{flex:1}.f2{flex:2}.f3{flex:3}
+.arr{font-size:30px;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:bold;min-width:34px}
+.down{text-align:center;font-size:26px;color:var(--blue);line-height:1;font-weight:bold}
+.n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;font-size:15px;align-items:center;justify-content:center;margin-right:6px}
+.navy .n{background:#fff;color:var(--navy)}
+.k{display:inline-block;border:1.5px solid #555;border-bottom-width:3px;border-radius:5px;padding:1px 8px;font-family:'DejaVu Sans Mono',monospace;font-size:14px;background:#fff;color:#111}
+ul{margin:4px 0 0 18px;padding:0}li{margin:1px 0;font-size:15.5px}
+table.t{border-collapse:collapse;width:100%;font-size:16px}table.t td,table.t th{border:1.5px solid var(--navy);padding:5px 9px}table.t th{background:var(--navy);color:#fff}
+.menu{border-left:6px solid var(--orange)}
+</style></head><body>
+
+<style>
+.pic{display:inline-flex;width:44px;height:44px;border-radius:10px;color:#fff;font-weight:bold;font-size:20px;align-items:center;justify-content:center;margin-right:10px;flex:none}
+.pc{display:flex;align-items:center;border:2px solid var(--mid);border-radius:8px;padding:8px 10px;font-size:16px;background:#fff;flex:1}
+.vs{display:flex;gap:0;border:2px solid var(--navy);border-radius:8px;overflow:hidden;flex:1}
+.vs>div{flex:1;padding:8px 10px;font-size:14.5px;line-height:1.25}.vs>div:first-child{background:var(--light);border-right:2px dashed var(--navy)}.vs>div:last-child{background:var(--orangebg)}
+.vs b{color:var(--navy);font-size:16px}.vt{font-weight:bold;color:var(--navy);font-size:15px;margin:8px 0 3px}
+.T{flex:1;border:2px solid var(--navy);border-radius:6px;background:#fff}.T .h{background:var(--navy);color:#fff;text-align:center;font-weight:bold;padding:4px;font-size:16px}
+.T .c{display:flex}.T .c>div{flex:1;padding:6px 9px;font-size:15px;min-height:70px}.T .c>div:first-child{border-right:2px solid var(--navy)}
+.T .s{border-top:2px solid var(--navy);text-align:center;font-size:15px;padding:4px;font-weight:bold}
+.doc{border:2px solid #555;background:#fff;padding:10px 14px;font-size:14px;position:relative;flex:1}.doc h3{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.stamp{position:absolute;top:8px;right:8px;border:2px solid var(--red);color:var(--red);font-weight:bold;padding:2px 7px;transform:rotate(3deg);font-size:11px;background:#fff}
+</style>
+<div class="fig" id="pictos">
+ <div class="row"><div class="pc"><span class="pic" style="background:#1B2A56">A</span><div><b>Acteurs</b><br><small>qui est qui</small></div></div>
+  <div class="pc"><span class="pic" style="background:#2E6DB4">B</span><div><b>Bail et location</b><br><small>contrat, loyer, états des lieux</small></div></div>
+  <div class="pc"><span class="pic" style="background:#1E7B45">C</span><div><b>Comptabilité</b><br><small>comptes, écritures, contrôles</small></div></div>
+  <div class="pc"><span class="pic" style="background:#B85C00">Ch</span><div><b>Charges</b><br><small>provisions, répartition</small></div></div></div>
+ <div class="row" style="margin-top:10px"><div class="pc"><span class="pic" style="background:#6B4FA0">I</span><div><b>Indices</b><br><small>révision des loyers</small></div></div>
+  <div class="pc"><span class="pic" style="background:#0E7C86">€</span><div><b>Banque et paiements</b><br><small>moyens de paiement</small></div></div>
+  <div class="pc"><span class="pic" style="background:#8A6D00">F</span><div><b>Fiscalité</b><br><small>TVA, impôts, taxes</small></div></div>
+  <div class="pc"><span class="pic" style="background:#B3261E">G</span><div><b>Garanties et impayés</b><br><small>sûretés, contentieux</small></div></div></div>
+ <div class="row" style="margin-top:10px"><div class="pc"><span class="pic" style="background:#555">R</span><div><b>Réglementation et organismes</b><br><small>lois, autorités, données</small></div></div>
+  <div class="pc" style="flex:3;background:var(--grey)"><div>Chaque terme du lexique porte la lettre de sa famille, écrite en toutes lettres dans sa fiche : le repère reste lisible en noir et blanc.</div></div></div>
+ <div class="tag">Pictogrammes réalisés pour la formation.</div>
+</div>
+<div class="fig" id="acteurs">
+ <div class="row" style="align-items:center">
+  <div class="b ok f1" style="text-align:center"><h4>Propriétaire</h4><small>bailleur · <b>mandant</b></small></div>
+  <div class="col" style="flex:1;align-items:center"><div style="font-size:14px;text-align:center"><b>Mandat de gestion</b><br>il confie la gestion</div><div class="arr">⟷</div><div style="font-size:14px;text-align:center">reddition des comptes, reversements</div></div>
+  <div class="b navy f1" style="text-align:center"><h4>Agence</h4><small>administrateur de biens · <b>mandataire</b></small></div>
+  <div class="col" style="flex:1;align-items:center"><div style="font-size:14px;text-align:center">appels, quittances, relances</div><div class="arr">⟷</div><div style="font-size:14px;text-align:center">loyers, charges, dépôt de garantie</div></div>
+  <div class="b lt f1" style="text-align:center"><h4>Locataire</h4><small>preneur</small></div></div>
+ <div class="row" style="margin-top:8px"><div class="f1" style="text-align:center;font-size:14px;color:#44505F">└────────────── <b>Bail</b> : le contrat lie le propriétaire et le locataire ; l’agence le gère sans en être partie ──────────────┘</div></div>
+ <div class="row" style="margin-top:12px">
+  <div class="b gr f1"><h4>Autour du propriétaire</h4><small>Syndic et syndicat des copropriétaires · notaire · administration fiscale · assureur propriétaire non occupant</small></div>
+  <div class="b gr f1"><h4>Autour de l’agence</h4><small>Banque (compte des mandants) · garant financier · assureur de responsabilité civile professionnelle · fournisseurs · éditeur du logiciel</small></div>
+  <div class="b gr f1"><h4>Autour du locataire</h4><small>Garant (caution) · Action Logement (Visale) · CAF ou MSA · assureur habitation · commissaire de justice en cas d’impayé</small></div></div>
+ <div class="tag">Schéma réalisé pour la formation.</div>
+</div>
+<div class="fig" id="confusions">
+ <div class="row"><div class="col f1"><div class="vt">Dépôt de garantie ≠ caution</div><div class="vs"><div><b>Dépôt de garantie</b><br>Une <u>somme d’argent</u> versée par le locataire à l’entrée et restituée à la sortie.</div><div><b>Caution</b><br>Une <u>personne</u> (ou un organisme) qui s’engage à payer si le locataire ne paie pas.</div></div></div>
+  <div class="col f1"><div class="vt">Avis d’échéance ≠ quittance ≠ reçu</div><div class="vs"><div><b>Avis d’échéance</b><br>Avant le paiement : « voici ce que vous devez ».</div><div><b>Quittance</b><br>Après paiement <u>complet</u> : « tout est payé ». Paiement partiel : <b>reçu</b>.</div></div></div></div>
+ <div class="row" style="margin-top:6px"><div class="col f1"><div class="vt">Provision ≠ forfait de charges</div><div class="vs"><div><b>Provision</b><br>Avance sur des charges réelles : elle est <u>régularisée</u> chaque année.</div><div><b>Forfait</b><br>Montant fixe convenu : <u>jamais régularisé</u>.</div></div></div>
+  <div class="col f1"><div class="vt">Récupérable ≠ déductible</div><div class="vs"><div><b>Charge récupérable</b><br>Le propriétaire la refacture au <u>locataire</u>.</div><div><b>Charge déductible</b><br>Le propriétaire la retranche de ses revenus fonciers : question d’<u>impôt</u>.</div></div></div></div>
+ <div class="row" style="margin-top:6px"><div class="col f1"><div class="vt">Mandant ≠ mandataire</div><div class="vs"><div><b>Mandant</b><br>Celui qui <u>donne</u> le pouvoir : le propriétaire.</div><div><b>Mandataire</b><br>Celui qui le <u>reçoit</u> et agit : l’agence.</div></div></div>
+  <div class="col f1"><div class="vt">Révision ≠ régularisation</div><div class="vs"><div><b>Révision</b><br>Mise à jour annuelle du <u>loyer</u> selon un indice.</div><div><b>Régularisation</b><br>Comparaison annuelle des <u>charges</u> réelles et des provisions.</div></div></div></div>
+ <div class="row" style="margin-top:6px"><div class="col f1"><div class="vt">Préavis ≠ congé</div><div class="vs"><div><b>Congé</b><br>L’<u>acte</u> par lequel une partie annonce la fin du bail.</div><div><b>Préavis</b><br>Le <u>délai</u> qui court entre le congé et la fin du bail.</div></div></div>
+  <div class="col f1"><div class="vt">Vétusté ≠ dégradation</div><div class="vs"><div><b>Vétusté</b><br>Usure normale due au temps : à la charge du <u>propriétaire</u>.</div><div><b>Dégradation</b><br>Dommage anormal imputable au <u>locataire</u>, s’il est prouvé.</div></div></div></div>
+ <div class="tag">Schéma réalisé pour la formation.</div>
+</div>
+<div class="fig" id="debitcredit">
+ <div class="row">
+  <div class="T"><div class="h">Compte du LOCATAIRE</div><div class="c"><div><b>Débit</b> – ce qu’il doit<br>Appel de novembre 910,00</div><div><b>Crédit</b> – ce qu’il a payé<br>Virement du 5 : 910,00</div></div><div class="s">Solde : 0,00 – à jour</div></div>
+  <div class="T"><div class="h">Compte du PROPRIÉTAIRE</div><div class="c"><div><b>Débit</b> – ce qui lui est retiré<br>Facture 180,00<br>Honoraires 76,44</div><div><b>Crédit</b> – ce qui lui revient<br>Loyer et charges 910,00</div></div><div class="s">Solde créditeur : 653,56 – à reverser</div></div>
+  <div class="T"><div class="h">Compte BANQUE</div><div class="c"><div><b>Débit</b> – l’argent entre<br>Virement reçu 910,00</div><div><b>Crédit</b> – l’argent sort<br>Fournisseur 180,00</div></div><div class="s">Solde débiteur : 730,00 – disponible</div></div></div>
+ <div class="row" style="margin-top:12px"><div class="b no f1"><b>Solde débiteur</b> d’un locataire : il <b>doit</b> de l’argent.</div><div class="b ok f1"><b>Solde créditeur</b> d’un propriétaire : l’agence lui <b>doit</b> de l’argent.</div><div class="b lt f1">Le relevé de la banque est un <b>miroir</b> : elle écrit « crédit » quand votre compte Banque est débité.</div></div>
+ <div class="tag">Exemple pédagogique – montants fictifs.</div>
+</div>
+<div class="fig" id="indices">
+ <table class="t"><tr><th>Sigle</th><th>Nom complet</th><th>Utilisé pour</th><th>Publié par</th></tr>
+ <tr><td><b>IRL</b></td><td>Indice de référence des loyers</td><td>Baux d’habitation, vides ou meublés</td><td rowspan="4" style="text-align:center">INSEE,<br>chaque trimestre</td></tr>
+ <tr><td><b>ILC</b></td><td>Indice des loyers commerciaux</td><td>Baux commerciaux : activités commerciales et artisanales</td></tr>
+ <tr><td><b>ILAT</b></td><td>Indice des loyers des activités tertiaires</td><td>Bureaux, professions libérales, entrepôts logistiques</td></tr>
+ <tr><td><b>ICC</b></td><td>Indice du coût de la construction</td><td>Anciens baux qui le citent encore ; voir fiche 02 avant tout usage</td></tr></table>
+ <div class="b wa" style="margin-top:10px">C’est <b>le bail</b> qui désigne l’indice et le trimestre de référence. On ne remplace jamais un indice par un autre sans avenant.</div>
+ <div class="tag">Tableau réalisé pour la formation – détails et sources : fiches 02 et 06.</div>
+</div>
+<div class="fig" id="documents">
+ <div class="row">
+  <div class="doc"><div class="stamp">DOCUMENT FICTIF</div><h3>Avis d’échéance</h3>Période : décembre 2026<br>Loyer 820,00<br>Provision pour charges 90,00<br><b>Total à payer : 910,00</b><br><small>À régler avant le 5 décembre</small></div>
+  <div class="doc"><div class="stamp">DOCUMENT FICTIF</div><h3>Quittance de loyer</h3>Période : novembre 2026<br>Loyer 820,00 · Charges 90,00<br><b>Reçu : 910,00</b><br><small>Le bailleur donne quittance, loyer et charges distingués</small></div>
+  <div class="doc"><div class="stamp">DOCUMENT FICTIF</div><h3>Décompte de charges</h3>Charges réelles 880,00<br>Provisions appelées − 810,00<br><b>Complément dû : 70,00</b><br><small>Pièces tenues à disposition</small></div>
+  <div class="doc"><div class="stamp">DOCUMENT FICTIF</div><h3>Compte rendu de gestion</h3>Encaissements 910,00<br>Dépenses − 180,00<br>Honoraires TTC − 76,44<br><b>Viré : 653,56</b></div></div>
+ <div class="tag">Exemple pédagogique – Document fictif. Quatre documents que l’on confond souvent.</div>
+</div>
+</body></html>
