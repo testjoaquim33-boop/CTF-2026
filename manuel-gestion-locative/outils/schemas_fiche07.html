@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+:root{--navy:#1B2A56;--blue:#2E6DB4;--light:#DCEBFA;--grey:#F2F4F7;--mid:#C9D1DC;--green:#1E7B45;--greenbg:#E4F4EA;--red:#B3261E;--redbg:#FBE7E5;--orange:#B85C00;--orangebg:#FDEFD9}
+*{box-sizing:border-box}body{margin:0;font-family:Carlito,Calibri,'Liberation Sans',sans-serif;color:#1F2933;background:#fff}
+.fig{width:1100px;padding:18px;background:#fff;margin-bottom:40px}
+.tag{font-size:13px;color:#5A6675;font-style:italic;margin-top:8px;text-align:right}
+.b{border:2px solid var(--navy);border-radius:8px;padding:10px 12px;background:#fff;font-size:17px;line-height:1.25}
+.b h4{margin:0 0 4px;font-size:18px;color:var(--navy)}.b small{font-size:14px;color:#44505F}
+.navy{background:var(--navy);color:#fff;border-color:var(--navy)}.navy h4,.navy small{color:#fff}
+.lt{background:var(--light);border-color:var(--blue)}.gr{background:var(--grey);border-color:var(--mid)}
+.ok{background:var(--greenbg);border-color:var(--green)}.no{background:var(--redbg);border-color:var(--red)}.wa{background:var(--orangebg);border-color:var(--orange)}
+.row{display:flex;gap:12px;align-items:stretch}.col{display:flex;flex-direction:column;gap:10px}.f1{flex:1}.f2{flex:2}.f3{flex:3}
+.arr{font-size:30px;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:bold;min-width:34px}
+.down{text-align:center;font-size:26px;color:var(--blue);line-height:1;font-weight:bold}
+.n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;font-size:15px;align-items:center;justify-content:center;margin-right:6px}
+.navy .n{background:#fff;color:var(--navy)}
+.k{display:inline-block;border:1.5px solid #555;border-bottom-width:3px;border-radius:5px;padding:1px 8px;font-family:'DejaVu Sans Mono',monospace;font-size:14px;background:#fff;color:#111}
+ul{margin:4px 0 0 18px;padding:0}li{margin:1px 0;font-size:15.5px}
+table.t{border-collapse:collapse;width:100%;font-size:16px}table.t td,table.t th{border:1.5px solid var(--navy);padding:5px 9px}table.t th{background:var(--navy);color:#fff}
+.menu{border-left:6px solid var(--orange)}
+</style></head><body>
+
+<style>
+.doc{border:2px solid #555;background:#fff;padding:14px 18px;font-size:15px;position:relative}
+.doc h3{margin:0 0 6px;font-size:20px;color:var(--navy)}.stamp{position:absolute;top:10px;right:12px;border:2.5px solid var(--red);color:var(--red);font-weight:bold;padding:3px 10px;transform:rotate(3deg);font-size:13px;background:#fff}
+.pin{display:inline-flex;width:23px;height:23px;border-radius:50%;background:var(--orange);color:#fff;font-weight:bold;font-size:13px;align-items:center;justify-content:center;margin-left:4px}
+td.r,th.r{text-align:right}
+.T{flex:1;border:2px solid var(--navy);border-radius:6px;background:#fff}.T .h{background:var(--navy);color:#fff;text-align:center;font-weight:bold;padding:4px;font-size:15px}
+.T .c{display:flex}.T .c>div{flex:1;padding:5px 8px;font-size:14px;min-height:74px}.T .c>div:first-child{border-right:2px solid var(--navy)}
+.T .s{border-top:2px solid var(--navy);text-align:center;font-size:14px;padding:3px;font-weight:bold}.T i{color:#5A6675;font-style:normal;font-size:12px;display:block}
+</style>
+<div class="fig" id="flux">
+ <div class="row" style="align-items:center">
+  <div class="b lt f1" style="text-align:center"><b>Locataire</b><br><small>paie loyer, charges, dépôt de garantie</small></div><div class="arr">➜</div>
+  <div class="b navy f2" style="text-align:center"><b>Compte bancaire « mandants » de l’agence</b><br><small>fonds détenus pour le compte des propriétaires – distinct du compte propre de l’agence</small></div><div class="arr">➜</div>
+  <div class="b ok f1" style="text-align:center"><b>Propriétaire</b><br><small>reçoit le solde et le compte rendu de gestion</small></div></div>
+ <div class="row" style="margin-top:6px"><div class="f1"></div><div class="f2 row"><div class="down f1">▼</div><div class="down f1">▼</div><div class="down f1">▲</div></div><div class="f1"></div></div>
+ <div class="row"><div class="f1"></div>
+  <div class="b wa f1" style="text-align:center"><b>Fournisseurs</b><br><small>factures payées pour le compte du propriétaire</small></div>
+  <div class="b gr f1" style="text-align:center"><b>Agence (compte propre)</b><br><small>honoraires prélevés</small></div>
+  <div class="b lt f1" style="text-align:center"><b>CAF, garants, assureurs</b><br><small>aides, indemnités</small></div><div class="f1"></div></div>
+ <div class="b gr" style="margin-top:12px"><small><b>Règle d’or :</b> l’argent du compte « mandants » n’appartient pas à l’agence. À tout moment, la trésorerie de ce compte doit couvrir ce que l’agence doit à l’ensemble de ses mandants et locataires créditeurs.</small></div>
+</div>
+
+<div class="fig" id="tcomptes">
+ <div class="b gr" style="margin-bottom:10px"><b>Un mois dans la comptabilité des mandants</b> – schéma de principe. Loyer 820,00 + charges 90,00 ; facture de plomberie 180,00 ; honoraires 7 % HT soit 76,44 TTC.</div>
+ <div class="row">
+  <div class="T"><div class="h">Compte LOCATAIRE</div><div class="c"><div><i>Débit = ce qu’il doit</i>① Appel 910,00</div><div><i>Crédit = ce qu’il paie</i>② Encaissement 910,00</div></div><div class="s">Solde 0,00</div></div>
+  <div class="T"><div class="h">BANQUE (mandants)</div><div class="c"><div><i>Débit = entrées</i>② 910,00</div><div><i>Crédit = sorties</i>④ 180,00<br>⑥ 653,56</div></div><div class="s">Solde débiteur 76,44</div></div>
+  <div class="T"><div class="h">Compte PROPRIÉTAIRE</div><div class="c"><div><i>Débit = dépenses, versements</i>③ Facture 180,00<br>⑤ Honoraires 76,44<br>⑥ Virement 653,56</div><div><i>Crédit = ce qui lui revient</i>① Loyer et charges 910,00</div></div><div class="s">Solde 0,00</div></div></div>
+ <div class="row" style="margin-top:10px">
+  <div class="T"><div class="h">Compte FOURNISSEUR</div><div class="c"><div><i>Débit = ce qu’on lui paie</i>④ Règlement 180,00</div><div><i>Crédit = ce qu’on lui doit</i>③ Facture 180,00</div></div><div class="s">Solde 0,00</div></div>
+  <div class="T"><div class="h">HONORAIRES de l’agence</div><div class="c"><div><i>Débit</i>⑦ Transfert au compte propre (à venir)</div><div><i>Crédit = dû à l’agence</i>⑤ 76,44</div></div><div class="s">Solde créditeur 76,44</div></div>
+  <div class="b lt f1"><small><b>Lecture.</b> Chaque opération touche deux comptes pour le même montant : c’est la partie double. ① quittancement ② encaissement ③ facture ④ paiement du fournisseur ⑤ honoraires ⑥ virement au propriétaire. Total des débits = total des crédits = 2 910,00.</small></div></div>
+ <div class="tag">Les numéros de comptes, les journaux et le moment où le propriétaire est crédité dépendent du paramétrage de l’agence.</div>
+</div>
+
+<div class="fig" id="cycle">
+ <div class="row">
+  <div class="b navy f1"><span class="n">1</span><b>Début de mois</b><br><small>Révisions échues, préparation et appel des loyers, avis d’échéance, prélèvements</small></div><div class="arr">➜</div>
+  <div class="b lt f1"><span class="n">2</span><b>Chaque jour</b><br><small>Encaissements, affectations, rejets, factures fournisseurs</small></div><div class="arr">➜</div>
+  <div class="b lt f1"><span class="n">3</span><b>Vers le 10 – 15</b><br><small>Débiteurs, relances, quittances</small></div><div class="arr">➜</div>
+  <div class="b lt f1"><span class="n">4</span><b>Courant du mois</b><br><small>Paiement des fournisseurs, régularisations, départs et dépôts de garantie</small></div></div>
+ <div class="down">▼</div>
+ <div class="row">
+  <div class="b wa f1"><span class="n">5</span><b>Fin de mois</b><br><small>Rapprochement bancaire, comptes d’attente à zéro</small></div><div class="arr">➜</div>
+  <div class="b wa f1"><span class="n">6</span><b>Honoraires</b><br><small>Calcul, contrôle, facturation</small></div><div class="arr">➜</div>
+  <div class="b ok f1"><span class="n">7</span><b>Propriétaires</b><br><small>Virements, comptes rendus de gestion</small></div><div class="arr">➜</div>
+  <div class="b gr f1"><span class="n">8</span><b>Contrôles</b><br><small>Balance, fonds mandants, checklist de fin de mois</small></div></div>
+ <div class="tag">Les dates sont indicatives : elles dépendent des échéances des baux et de la périodicité de reddition prévue aux mandats.</div>
+</div>
+
+<div class="fig" id="etats">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <h3>Journal de banque – novembre 2026<span class="pin">1</span></h3>
+ <table class="t"><tr><th>Date</th><th>Pièce<span class="pin">2</span></th><th>Compte</th><th>Libellé</th><th class="r">Débit</th><th class="r">Crédit</th></tr>
+ <tr><td>05/11</td><td>VRT 26 11 05</td><td>Locataire EXEMPLE</td><td>Virement loyer novembre</td><td></td><td class="r">910,00</td></tr>
+ <tr><td>20/11</td><td>FAC 0000</td><td>Fournisseur Plomberie Démo</td><td>Règlement facture</td><td class="r">180,00</td><td></td></tr>
+ <tr><td>30/11</td><td>VIR 0000</td><td>Propriétaire FICTIF</td><td>Reversement novembre</td><td class="r">653,56</td><td></td></tr>
+ <tr><td>30/11</td><td></td><td>Banque (centralisation)<span class="pin">3</span></td><td>Contrepartie du mois</td><td class="r">910,00</td><td class="r">833,56</td></tr>
+ <tr><td colspan="4"><b>Totaux du journal</b><span class="pin">4</span></td><td class="r"><b>1 743,56</b></td><td class="r"><b>1 743,56</b></td></tr></table>
+ <h3 style="margin-top:14px">Balance au 30/11/2026<span class="pin">5</span></h3>
+ <table class="t"><tr><th>Compte</th><th class="r">Total débit</th><th class="r">Total crédit</th><th class="r">Solde débiteur</th><th class="r">Solde créditeur</th></tr>
+ <tr><td>Locataire EXEMPLE</td><td class="r">910,00</td><td class="r">910,00</td><td></td><td></td></tr>
+ <tr><td>Propriétaire FICTIF</td><td class="r">910,00</td><td class="r">910,00</td><td></td><td></td></tr>
+ <tr><td>Fournisseur Plomberie Démo</td><td class="r">180,00</td><td class="r">180,00</td><td></td><td></td></tr>
+ <tr><td>Honoraires de l’agence</td><td></td><td class="r">76,44</td><td></td><td class="r">76,44</td></tr>
+ <tr><td>Banque (mandants)</td><td class="r">910,00</td><td class="r">833,56</td><td class="r">76,44</td><td></td></tr>
+ <tr><td><b>Totaux</b><span class="pin">6</span></td><td class="r"><b>2 910,00</b></td><td class="r"><b>2 910,00</b></td><td class="r"><b>76,44</b></td><td class="r"><b>76,44</b></td></tr></table></div>
+</div>
+
+<div class="fig" id="rappro">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <h3>État de rapprochement bancaire au 30/11/2026</h3>
+ <div class="row">
+  <div class="f1"><table class="t"><tr><th colspan="2">Côté comptabilité</th></tr>
+   <tr><td>Solde du compte Banque dans la comptabilité<span class="pin">1</span></td><td class="r">76,44</td></tr>
+   <tr><td>+ Opérations du relevé non encore comptabilisées<span class="pin">3</span></td><td class="r">0,00</td></tr>
+   <tr><td><b>Solde comptable corrigé</b></td><td class="r"><b>76,44</b></td></tr></table></div>
+  <div class="f1"><table class="t"><tr><th colspan="2">Côté banque</th></tr>
+   <tr><td>Solde du relevé bancaire<span class="pin">2</span></td><td class="r">730,00</td></tr>
+   <tr><td>− Virement émis le 30/11, non encore débité (propriétaire FICTIF)<span class="pin">4</span></td><td class="r">− 653,56</td></tr>
+   <tr><td><b>Solde bancaire corrigé</b></td><td class="r"><b>76,44</b></td></tr></table></div></div>
+ <div class="b ok" style="margin-top:10px;text-align:center"><b>Écart : 0,00</b><span class="pin">5</span> – le rapprochement est juste lorsque les deux soldes corrigés sont égaux.</div></div>
+</div>
+
+<div class="fig" id="crg">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <h3>Compte rendu de gestion – novembre 2026</h3>
+ <div style="margin-bottom:6px"><b>Agence Exemple</b> (fictive) · Mandant : Mme Bailleur FICTIF · Mandat n° 0000<span class="pin">1</span> · Bien : T2, Houilles · Locataire : M. EXEMPLE</div>
+ <table class="t"><tr><th>Date</th><th>Libellé</th><th class="r">Dépenses</th><th class="r">Recettes</th></tr>
+ <tr><td>01/11</td><td>Solde reporté<span class="pin">2</span></td><td></td><td class="r">0,00</td></tr>
+ <tr><td>05/11</td><td>Loyer de novembre encaissé<span class="pin">3</span></td><td></td><td class="r">820,00</td></tr>
+ <tr><td>05/11</td><td>Provision pour charges de novembre encaissée</td><td></td><td class="r">90,00</td></tr>
+ <tr><td>12/11</td><td>Facture Plomberie Démo – remplacement du groupe de sécurité<span class="pin">4</span></td><td class="r">180,00</td><td></td></tr>
+ <tr><td>30/11</td><td>Honoraires de gestion 7 % HT sur 910,00 : 63,70 + TVA 12,74<span class="pin">5</span></td><td class="r">76,44</td><td></td></tr>
+ <tr><td colspan="2"><b>Totaux</b></td><td class="r"><b>256,44</b></td><td class="r"><b>910,00</b></td></tr>
+ <tr><td colspan="2"><b>Solde en votre faveur, viré le 30/11/2026</b><span class="pin">6</span></td><td class="r" colspan="2"><b>653,56 €</b></td></tr></table>
+ <div style="margin-top:6px;font-size:13.5px">Pour mémoire : dépôt de garantie de 820,00 € détenu par nos soins.<span class="pin">7</span> · Situation locative : compte du locataire à jour.</div></div>
+</div>
+
+<div class="fig" id="correction">
+ <div class="b gr" style="margin-bottom:10px"><b>Corriger une mauvaise affectation</b> – un virement de 910,00 € de M. A. a été porté par erreur au compte de Mme B.</div>
+ <div class="row">
+  <div class="col f1"><div class="b no" style="text-align:center"><b>AVANT</b></div>
+   <div class="T"><div class="h">Locataire A.</div><div class="c"><div>Appel 910,00</div><div></div></div><div class="s" style="color:#B3261E">Solde débiteur 910,00 (faux impayé)</div></div>
+   <div class="T"><div class="h">Locataire B.</div><div class="c"><div>Appel 760,00</div><div>Virement 760,00<br><b>Virement 910,00 ✘</b></div></div><div class="s" style="color:#B3261E">Solde créditeur 910,00 (faux trop-perçu)</div></div></div>
+  <div class="col" style="justify-content:center"><div class="arr">➜</div></div>
+  <div class="col f1"><div class="b wa" style="text-align:center"><b>ÉCRITURE DE CORRECTION</b> (opération diverse)</div>
+   <table class="t"><tr><th>Compte</th><th class="r">Débit</th><th class="r">Crédit</th></tr><tr><td>Locataire B.</td><td class="r">910,00</td><td></td></tr><tr><td>Locataire A.</td><td></td><td class="r">910,00</td></tr></table>
+   <div class="b gr"><small>Libellé : « Réaffectation virement du 05/11 – erreur de compte ». Pièce : copie du relevé. La première écriture reste visible : la piste d’audit est conservée.</small></div></div>
+  <div class="col" style="justify-content:center"><div class="arr">➜</div></div>
+  <div class="col f1"><div class="b ok" style="text-align:center"><b>APRÈS</b></div>
+   <div class="T"><div class="h">Locataire A.</div><div class="c"><div>Appel 910,00</div><div>Réaffectation 910,00</div></div><div class="s" style="color:#1E7B45">Solde 0,00</div></div>
+   <div class="T"><div class="h">Locataire B.</div><div class="c"><div>Appel 760,00<br>Réaffectation 910,00</div><div>Virement 760,00<br>Virement 910,00</div></div><div class="s" style="color:#1E7B45">Solde 0,00</div></div></div></div>
+ <div class="tag">Schéma de principe. La banque n’est pas touchée : seul le compte de tiers était faux.</div>
+</div>
+
+<div class="fig" id="arbre">
+ <div class="b navy" style="text-align:center;font-size:19px"><b>Comment identifier et corriger cette erreur comptable ?</b></div><div class="down">▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">1</span><b>Où est l’anomalie ?</b> <small>Solde inattendu, écart de rapprochement, réclamation, balance déséquilibrée</small></div></div>
+ <div class="row" style="margin-top:8px">
+  <div class="b gr f1"><b>Le montant est faux</b><br><small>Erreur de saisie, de taux, de prorata</small><div class="down">▼</div><b>Contre-passer puis ressaisir</b>, ou écriture de différence</div>
+  <div class="b gr f1"><b>Le compte est faux</b><br><small>Mauvais locataire, mauvais propriétaire</small><div class="down">▼</div><b>Réaffectation</b> par opération diverse</div>
+  <div class="b gr f1"><b>L’écriture est en double</b><br><small>Deux appels, deux factures, deux paiements</small><div class="down">▼</div><b>Annuler le doublon</b> ; si payé deux fois : demander le remboursement</div>
+  <div class="b gr f1"><b>L’écriture manque</b><br><small>Opération bancaire non saisie</small><div class="down">▼</div><b>Saisir</b> à la date de l’opération</div></div>
+ <div class="down">▼</div>
+ <div class="row"><div class="b wa f1"><span class="n">2</span><b>L’écriture est-elle lettrée, pointée, facturée, ou sur une période clôturée ?</b><br><small>Si oui : pas de suppression. Correction par écriture inverse, datée du jour, avec l’accord du responsable.</small></div><div class="arr">➜</div>
+ <div class="b ok f1"><span class="n">3</span><b>Après correction</b><br><small>Justificatif joint, libellé explicite, soldes contrôlés, tiers informé si un document lui a été envoyé (avoir, nouveau décompte).</small></div></div>
+</div>
+</body></html>
