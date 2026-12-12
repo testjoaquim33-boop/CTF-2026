@@ -1,0 +1,19 @@
+# Extrait F – Charges récupérables et réparations locatives (lu le 12/12/2026 par sous-agent, reformulé)
+
+## Service-Public F947 « Charges à payer par le locataire » – Vérifié le 15 avril 2025
+Liste identique vide / meublé. Rubriques et postes :
+- Ascenseurs et monte-charge : électricité ; exploitation (visite périodique, nettoyage, examen semestriel des câbles, dossier d'entretien) ; petit matériel (chiffons, graisses, huiles, lampes de cabine) ; menues réparations cabine (boutons d'envoi, paumelles), paliers (ferme-portes), fusibles. Contrôle technique quinquennal : NON récupérable.
+- Eau froide, eau chaude, chauffage collectif : eau des occupants ; eau d'entretien des parties communes (dont station d'épuration) et des espaces extérieurs ; produits d'exploitation, d'entretien et de traitement de l'eau ; énergie quelle qu'en soit la nature ; exploitation des compteurs généraux et individuels, entretien des épurateurs de fumée ; réparation des fuites sur joints.
+- Installations individuelles : chauffage et production d'eau chaude ; distribution d'eau dans les parties privatives (contrôle des raccordements, réglage débits et températures, dépannage, joints cloche des chasses d'eau). L'électricité du logement est payée par le locataire via son abonnement.
+- Parties communes intérieures : électricité ; produits d'entretien (balais, sacs), désinsectisation, désinfection ; entretien minuterie, tapis, vide-ordures ; réparation des appareils d'entretien (aspirateur) ; frais de personnel d'entretien.
+- Espaces extérieurs : voies de circulation ; aires de stationnement ; abords des espaces verts ; équipements de jeux pour enfants.
+- Taxes et redevances : taxe ou redevance d'enlèvement des ordures ménagères ; taxe de balayage ; redevance assainissement.
+Gardien : récupérable « sous certaines conditions » (renvoi F2122, pourcentages non donnés sur F947).
+Règles : provisions + régularisation au moins annuelle ; un mois avant : décompte par nature, mode de répartition, note chauffage/eau chaude ; justificatifs 6 mois ; prescription 3 ans ; régularisation tardive (après fin de l'année civile suivant l'exigibilité) : étalement 12 mois sur demande LRAR ; le juge peut refuser un rappel tardif déloyal ; meublé au forfait : pas de régularisation, révisable comme le loyer ; bail mobilité : forfait.
+Textes cités : décret 87-713 ; loi 89-462 art. 23, 6-2, 6-3, 25-10, 8-1 ; arrêté du 27 août 2012.
+
+## Service-Public F31697 « Entretien courant et réparations locatives » – Vérifié le 21 mai 2025
+Liste non exhaustive. Extérieur : jardin privatif (désherbage, tonte, taille, élagage, arrosage), auvents/terrasses (nettoyage), gouttières (dégorgement). Ouvertures : graissage gonds, petites réparations poignées/serrures, clés perdues, vitres détériorées, mastics, stores (cordes, poulies, lames). Intérieur : propreté murs/plafonds, petits raccords peinture/tapisserie, rebouchage des trous, entretien parquet, quelques lames, raccords moquette, placards (tablettes, fermeture), plinthes. Plomberie : dégorgement, joints et colliers ; gaz : robinets, siphons, tuyaux souples ; vidange fosse septique ; chauffage/robinetterie : petites pièces, joints, clapets, flotteurs ; entretien annuel chaudière (sauf clause contraire) ; ramonage ; détartrage, flexibles de douche, joints. Électricité : ampoules, fusibles, interrupteurs, prises, baguettes. Autres équipements du bail ; détecteur de fumée (entretien, remplacement).
+Propriétaire (dit par la page) : canalisations vétustes ; curage fosse septique ; détecteur de fumée initial ; façades/toitures végétalisées ; volets si le locataire n'est pas responsable.
+La page ne détaille PAS l'exception vétusté / malfaçon / vice de construction / cas fortuit / force majeure (loi de 1989 art. 7 d, non relu).
+Textes cités : loi 89-462 art. 7 ; décret 87-712 ; décret 2016-382 ; code civil art. 1756.
