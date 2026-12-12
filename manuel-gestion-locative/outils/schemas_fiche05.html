@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+:root{--navy:#1B2A56;--blue:#2E6DB4;--light:#DCEBFA;--grey:#F2F4F7;--mid:#C9D1DC;--green:#1E7B45;--greenbg:#E4F4EA;--red:#B3261E;--redbg:#FBE7E5;--orange:#B85C00;--orangebg:#FDEFD9}
+*{box-sizing:border-box}body{margin:0;font-family:Carlito,Calibri,'Liberation Sans',sans-serif;color:#1F2933;background:#fff}
+.fig{width:1100px;padding:18px;background:#fff;margin-bottom:40px}
+.tag{font-size:13px;color:#5A6675;font-style:italic;margin-top:8px;text-align:right}
+.b{border:2px solid var(--navy);border-radius:8px;padding:10px 12px;background:#fff;font-size:17px;line-height:1.25}
+.b h4{margin:0 0 4px;font-size:18px;color:var(--navy)}.b small{font-size:14px;color:#44505F}
+.navy{background:var(--navy);color:#fff;border-color:var(--navy)}.navy h4,.navy small{color:#fff}
+.lt{background:var(--light);border-color:var(--blue)}.gr{background:var(--grey);border-color:var(--mid)}
+.ok{background:var(--greenbg);border-color:var(--green)}.no{background:var(--redbg);border-color:var(--red)}.wa{background:var(--orangebg);border-color:var(--orange)}
+.row{display:flex;gap:12px;align-items:stretch}.col{display:flex;flex-direction:column;gap:10px}.f1{flex:1}.f2{flex:2}.f3{flex:3}
+.arr{font-size:30px;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:bold;min-width:34px}
+.down{text-align:center;font-size:26px;color:var(--blue);line-height:1;font-weight:bold}
+.n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;font-size:15px;align-items:center;justify-content:center;margin-right:6px}
+.navy .n{background:#fff;color:var(--navy)}
+.k{display:inline-block;border:1.5px solid #555;border-bottom-width:3px;border-radius:5px;padding:1px 8px;font-family:'DejaVu Sans Mono',monospace;font-size:14px;background:#fff;color:#111}
+ul{margin:4px 0 0 18px;padding:0}li{margin:1px 0;font-size:15.5px}
+table.t{border-collapse:collapse;width:100%;font-size:16px}table.t td,table.t th{border:1.5px solid var(--navy);padding:5px 9px}table.t th{background:var(--navy);color:#fff}
+.menu{border-left:6px solid var(--orange)}
+</style></head><body>
+
+<style>
+.doc{border:2px solid #555;background:#fff;padding:16px 20px;font-size:15.5px;position:relative}
+.doc h3{margin:0 0 6px;font-size:21px;color:var(--navy)}.stamp{position:absolute;top:12px;right:14px;border:2.5px solid var(--red);color:var(--red);font-weight:bold;padding:3px 10px;transform:rotate(4deg);font-size:14px;background:#fff}
+.pin{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;font-weight:bold;font-size:14px;align-items:center;justify-content:center;margin-left:4px}
+td.r,th.r{text-align:right}.big{font-size:30px;font-weight:bold;color:var(--navy)}
+</style>
+<div class="fig" id="partage">
+ <div class="b navy" style="text-align:center;font-size:19px"><b>Mise en location d’un logement (résidence principale) : qui paie quoi ?</b></div>
+ <div class="row" style="margin-top:10px">
+  <div class="col f1"><div class="b no"><h4>✘ Bailleur seul</h4><ul><li>Entremise et négociation</li><li>Recherche du locataire, annonces, diffusion</li><li>État des lieux de <b>sortie</b></li><li>Gestion courante</li></ul></div></div>
+  <div class="col f2"><div class="b ok"><h4>✔ Partage bailleur / locataire</h4><div class="row"><div class="b lt f1"><b>Groupe 1</b><br>Visite du logement<br>Constitution du dossier<br>Rédaction du bail</div><div class="b lt f1"><b>Groupe 2</b><br>État des lieux d’<b>entrée</b></div></div></div>
+   <div class="b wa"><b>Double plafond pour le locataire</b><br>① sa part ne dépasse jamais celle du bailleur (au plus la moitié de la facture) ;<br>② elle ne dépasse pas un montant TTC par m² de surface habitable.</div></div></div>
+ <div class="down">▼</div>
+ <div class="row"><div class="b gr f1" style="text-align:center">Part du locataire =<br><b>le plus petit</b> des deux montants</div><div class="arr">=</div><div class="b lt f1" style="text-align:center">MIN ( prix TTC de la prestation ÷ 2 ;<br>surface habitable × plafond au m² )</div><div class="arr">➜</div><div class="b ok f1" style="text-align:center">Le bailleur paie <b>tout le reste</b></div></div>
+ <div class="tag">Loi du 6 juillet 1989, art. 5 I – source : Service-Public F375 (vérifié le 12 janvier 2026)</div>
+</div>
+
+<div class="fig" id="plafonds">
+ <div class="b gr" style="margin-bottom:10px"><b>Plafonds de la part du locataire depuis le 1ᵉʳ janvier 2026</b> – montants TTC par m² de surface habitable</div>
+ <div class="row">
+  <div class="b no f1" style="text-align:center"><b>Zone très tendue</b><div class="big">12,10 €</div><small>visite, dossier, bail</small></div>
+  <div class="b wa f1" style="text-align:center"><b>Zone tendue</b><div class="big">10,09 €</div><small>visite, dossier, bail</small></div>
+  <div class="b ok f1" style="text-align:center"><b>Autres zones</b><div class="big">8,07 €</div><small>visite, dossier, bail</small></div>
+  <div class="arr">+</div>
+  <div class="b lt f1" style="text-align:center"><b>Partout</b><div class="big">3,03 €</div><small>état des lieux d’entrée</small></div></div>
+ <table class="t" style="margin-top:12px"><tr><th>Commune de l’agence</th><th>Zonage ABC (26 juin 2026)</th><th>Plafond probable</th><th>Fiabilité</th></tr>
+ <tr><td>Chatou</td><td>A bis</td><td>12,10 €/m²</td><td>Concordant</td></tr>
+ <tr><td>Sartrouville</td><td>A</td><td>10,09 €/m²</td><td>Concordant</td></tr>
+ <tr><td>Houilles</td><td>A bis</td><td>12,10 €/m² <small>(10 € dans un fichier ministériel de 2015)</small></td><td><b>⚠ À confirmer</b></td></tr>
+ <tr><td>Carrières-sur-Seine</td><td>A bis</td><td>12,10 €/m² <small>(10 € dans un fichier ministériel de 2015)</small></td><td><b>⚠ À confirmer</b></td></tr></table>
+ <div class="tag">Avant 2026 : 12 € / 10 € / 8 € et 3 €. Aucun arrêté pour 2027 trouvé au 12 décembre 2026 – à surveiller.</div>
+</div>
+
+<div class="fig" id="ttc">
+ <div class="row">
+  <div class="b lt f1" style="text-align:center"><b>HT</b><div class="big">63,70 €</div><small>prix hors taxe</small></div><div class="arr">+</div>
+  <div class="b wa f1" style="text-align:center"><b>TVA 20 %</b><div class="big">12,74 €</div><small>HT × 20 %</small></div><div class="arr">=</div>
+  <div class="b ok f1" style="text-align:center"><b>TTC</b><div class="big">76,44 €</div><small>HT × 1,20</small></div></div>
+ <table class="t" style="margin-top:12px"><tr><th>Je connais</th><th>Je cherche</th><th>Formule</th><th>Excel (version française)</th><th>Exemple</th></tr>
+ <tr><td>HT</td><td>TVA</td><td>HT × taux</td><td>=ARRONDI(HT*20%;2)</td><td>63,70 × 20 % = 12,74</td></tr>
+ <tr><td>HT</td><td>TTC</td><td>HT × (1 + taux)</td><td>=ARRONDI(HT*1,2;2)</td><td>63,70 × 1,20 = 76,44</td></tr>
+ <tr><td>TTC</td><td>HT</td><td>TTC ÷ (1 + taux)</td><td>=ARRONDI(TTC/1,2;2)</td><td>76,44 ÷ 1,20 = 63,70</td></tr>
+ <tr><td>TTC</td><td>TVA</td><td>TTC − HT</td><td>=TTC-ARRONDI(TTC/1,2;2)</td><td>76,44 − 63,70 = 12,74</td></tr></table>
+ <div class="tag">Piège classique : la TVA n’est pas « 20 % du TTC ». 76,44 × 20 % = 15,29 : faux.</div>
+</div>
+
+<div class="fig" id="arbre">
+ <div class="b navy" style="text-align:center;font-size:19px"><b>Puis-je facturer ces honoraires ?</b></div><div class="down">▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">1</span><b>À qui veux-je facturer ?</b></div></div>
+ <div class="row" style="margin-top:8px">
+  <div class="col f1"><div class="down">AU LOCATAIRE ▼</div>
+   <div class="b lt"><span class="n">2</span><b>Est-ce une visite, la constitution du dossier, la rédaction du bail ou l’état des lieux d’entrée ?</b></div>
+   <div class="row"><div class="col f1"><div class="down">NON ▼</div><div class="b no"><b>✘ Interdit</b><br><small>Quittance, relance, gestion, sortie, dossier…</small></div></div>
+   <div class="col f1"><div class="down">OUI ▼</div><div class="b wa"><b>⚠ Double plafond</b><br><small>Moitié de la facture et plafond au m²</small></div></div></div></div>
+  <div class="col f1"><div class="down">AU PROPRIÉTAIRE ▼</div>
+   <div class="b lt"><span class="n">2</span><b>La prestation et son prix figurent-ils au mandat de gestion (ou dans un avenant, un barème accepté) ?</b></div>
+   <div class="row"><div class="col f1"><div class="down">NON ▼</div><div class="b no"><b>✘ Ne pas facturer</b><br><small>Demander un accord écrit</small></div></div>
+   <div class="col f1"><div class="down">OUI ▼</div><div class="b lt"><span class="n">3</span><b>La prestation a-t-elle été réalisée ?</b><br><small>Fait générateur prévu au mandat</small></div></div></div></div></div>
+ <div class="down">▼</div>
+ <div class="b ok" style="text-align:center"><b>✔ Facturer</b> : base et taux du mandat, TVA selon le régime de l’agence, facture conforme, écriture contrôlée sur le compte.</div>
+</div>
+
+<div class="fig" id="facture">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <h3>FACTURE n° FA-2026-00000<span class="pin">1</span></h3>
+ <div class="row" style="margin-bottom:8px"><div class="f1"><b>Agence Exemple SARL</b> (fictive) – capital 0 000 €<br>1 rue du Modèle, 78000 Ville-Exemple<br>SIREN 000 000 000 – TVA FR00 000000000<span class="pin">2</span><br>Carte professionnelle n° CPI 0000 0000 000 000 000 (gestion immobilière)<span class="pin">3</span></div>
+ <div class="f1"><b>Client :</b> M. Paul EXEMPLE, locataire<span class="pin">4</span><br>12 rue des Exemples, 78500 Sartrouville<br><b>Date d’émission :</b> 02/11/2026 · <b>Prestation :</b> 02/11/2026<span class="pin">5</span><br><b>Logement :</b> T2 de 46 m², Sartrouville</div></div>
+ <table class="t"><tr><th>Désignation</th><th class="r">Prix total TTC de la prestation</th><th class="r">Part bailleur TTC</th><th class="r">Votre part TTC</th></tr>
+ <tr><td>Visite, constitution du dossier, rédaction du bail<span class="pin">6</span></td><td class="r">900,00</td><td class="r">450,00</td><td class="r">450,00</td></tr>
+ <tr><td>État des lieux d’entrée</td><td class="r">240,00</td><td class="r">120,00</td><td class="r">120,00</td></tr>
+ <tr><td colspan="3" class="r">Total hors taxe<span class="pin">7</span></td><td class="r">475,00</td></tr><tr><td colspan="3" class="r">TVA 20 %</td><td class="r">95,00</td></tr><tr><td colspan="3" class="r"><b>Total TTC à votre charge</b></td><td class="r"><b>570,00</b></td></tr></table>
+ <div style="margin-top:8px;font-size:14px">Plafonds légaux de votre part (zone tendue) : 46 m² × 10,09 € = 464,14 € et 46 m² × 3,03 € = 139,38 €.<span class="pin">8</span> · Règlement à réception.</div></div>
+</div>
+
+<div class="fig" id="avoir">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <h3>AVOIR n° AV-2026-00000<span class="pin">1</span></h3>
+ <div class="row" style="margin-bottom:8px"><div class="f1"><b>Agence Exemple SARL</b> (fictive)<br>SIREN 000 000 000 – TVA FR00 000000000</div><div class="f1"><b>Client :</b> Mme Bailleur FICTIF, mandat n° 0000<br><b>Date :</b> 15/12/2026<br><b>Annule partiellement la facture</b> n° FA-2026-00001 du 05/12/2026<span class="pin">2</span></div></div>
+ <table class="t"><tr><th>Désignation</th><th class="r">Base</th><th class="r">Taux</th><th class="r">Montant HT</th></tr>
+ <tr><td>Honoraires de gestion de novembre 2026 facturés à tort à 8 %<span class="pin">3</span></td><td class="r">910,00</td><td class="r">8 %</td><td class="r">− 72,80</td></tr>
+ <tr><td>Honoraires de gestion de novembre 2026 au taux du mandat</td><td class="r">910,00</td><td class="r">7 %</td><td class="r">63,70</td></tr>
+ <tr><td colspan="3" class="r">Avoir hors taxe<span class="pin">4</span></td><td class="r">− 9,10</td></tr><tr><td colspan="3" class="r">TVA 20 %</td><td class="r">− 1,82</td></tr><tr><td colspan="3" class="r"><b>Avoir TTC en votre faveur</b></td><td class="r"><b>− 10,92</b></td></tr></table>
+ <div style="margin-top:8px;font-size:14px">Montant porté au crédit de votre compte propriétaire.<span class="pin">5</span></div></div>
+</div>
+
+<div class="fig" id="mandat">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <h3>Mandat de gestion n° 0000 – extrait de la clause « Rémunération »<span class="pin">1</span></h3>
+ <table class="t"><tr><th style="width:34%">Prestation</th><th style="width:36%">Rémunération</th><th>À la charge de</th></tr>
+ <tr><td>Gestion courante</td><td><b>7 % HT</b><span class="pin">2</span> des sommes <b>encaissées</b><span class="pin">3</span> (loyers, charges et accessoires), prélevés à chaque reddition de comptes<span class="pin">4</span></td><td>Mandant</td></tr>
+ <tr><td>Mise en location</td><td>Selon barème annexé ; part du locataire dans la limite des plafonds légaux<span class="pin">5</span></td><td>Mandant et locataire</td></tr>
+ <tr><td>Suivi de travaux excédant 1 500 € TTC</td><td>3 % HT du montant TTC des travaux<span class="pin">6</span></td><td>Mandant</td></tr>
+ <tr><td>Gestion d’un sinistre</td><td>Vacation horaire : 60 € HT</td><td>Mandant</td></tr>
+ <tr><td>Assurance loyers impayés (facultative)</td><td>2,50 % TTC des loyers et charges quittancés – prime reversée à l’assureur<span class="pin">7</span></td><td>Mandant</td></tr></table>
+ <div style="margin-top:8px;font-size:14px">Taux et prestations inventés pour l’exercice. Ils ne constituent ni un tarif de marché, ni un tarif recommandé.</div></div>
+</div>
+</body></html>
