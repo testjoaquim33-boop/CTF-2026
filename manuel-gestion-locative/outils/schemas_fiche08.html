@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+:root{--navy:#1B2A56;--blue:#2E6DB4;--light:#DCEBFA;--grey:#F2F4F7;--mid:#C9D1DC;--green:#1E7B45;--greenbg:#E4F4EA;--red:#B3261E;--redbg:#FBE7E5;--orange:#B85C00;--orangebg:#FDEFD9}
+*{box-sizing:border-box}body{margin:0;font-family:Carlito,Calibri,'Liberation Sans',sans-serif;color:#1F2933;background:#fff}
+.fig{width:1100px;padding:18px;background:#fff;margin-bottom:40px}
+.tag{font-size:13px;color:#5A6675;font-style:italic;margin-top:8px;text-align:right}
+.b{border:2px solid var(--navy);border-radius:8px;padding:10px 12px;background:#fff;font-size:17px;line-height:1.25}
+.b h4{margin:0 0 4px;font-size:18px;color:var(--navy)}.b small{font-size:14px;color:#44505F}
+.navy{background:var(--navy);color:#fff;border-color:var(--navy)}.navy h4,.navy small{color:#fff}
+.lt{background:var(--light);border-color:var(--blue)}.gr{background:var(--grey);border-color:var(--mid)}
+.ok{background:var(--greenbg);border-color:var(--green)}.no{background:var(--redbg);border-color:var(--red)}.wa{background:var(--orangebg);border-color:var(--orange)}
+.row{display:flex;gap:12px;align-items:stretch}.col{display:flex;flex-direction:column;gap:10px}.f1{flex:1}.f2{flex:2}.f3{flex:3}
+.arr{font-size:30px;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:bold;min-width:34px}
+.down{text-align:center;font-size:26px;color:var(--blue);line-height:1;font-weight:bold}
+.n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;font-size:15px;align-items:center;justify-content:center;margin-right:6px}
+.navy .n{background:#fff;color:var(--navy)}
+.k{display:inline-block;border:1.5px solid #555;border-bottom-width:3px;border-radius:5px;padding:1px 8px;font-family:'DejaVu Sans Mono',monospace;font-size:14px;background:#fff;color:#111}
+ul{margin:4px 0 0 18px;padding:0}li{margin:1px 0;font-size:15.5px}
+table.t{border-collapse:collapse;width:100%;font-size:16px}table.t td,table.t th{border:1.5px solid var(--navy);padding:5px 9px}table.t th{background:var(--navy);color:#fff}
+.menu{border-left:6px solid var(--orange)}
+</style></head><body>
+
+<style>
+.doc{border:2px solid #555;background:#fff;padding:16px 20px;font-size:15.5px;position:relative}
+.doc h3{margin:0 0 6px;font-size:21px;color:var(--navy)}.stamp{position:absolute;top:12px;right:14px;border:2.5px solid var(--red);color:var(--red);font-weight:bold;padding:3px 10px;transform:rotate(4deg);font-size:14px;background:#fff}
+.pin{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;font-weight:bold;font-size:14px;align-items:center;justify-content:center;margin-left:4px}
+td.r,th.r{text-align:right}.lab{font-size:13px;font-weight:bold;letter-spacing:.5px}
+</style>
+<div class="fig" id="frise">
+ <div class="row">
+  <div class="b navy f1"><b>J</b><br><small>Échéance du loyer (date du bail)</small></div><div class="arr">➜</div>
+  <div class="b gr f1"><b>J + 3 à 5</b><br><small>Contrôle du compte : impayé réel ?<br>Appel ou courriel</small><div class="lab" style="color:#2E6DB4">BONNE PRATIQUE</div></div><div class="arr">➜</div>
+  <div class="b gr f1"><b>J + 8 à 10</b><br><small>Première relance écrite (lettre simple)</small><div class="lab" style="color:#2E6DB4">BONNE PRATIQUE</div></div><div class="arr">➜</div>
+  <div class="b wa f1"><b>J + 15 au plus</b><br><small>Mise en demeure par lettre recommandée avec avis de réception</small><div class="lab" style="color:#B85C00">EXIGÉ PAR VISALE</div></div></div>
+ <div class="down">▼</div>
+ <div class="row">
+  <div class="b wa f1"><b>Dans le mois</b><br><small>Information de la caution (bailleur professionnel) ; déclaration à l’assureur ou à Visale selon le contrat</small><div class="lab" style="color:#B85C00">CONTRAT · LOI</div></div><div class="arr">➜</div>
+  <div class="b no f1"><b>Impayé « constitué »</b><br><small>Locataire aidé : signalement à la CAF ou à la MSA dans les 2 mois</small><div class="lab" style="color:#B3261E">OBLIGATION LÉGALE</div></div><div class="arr">➜</div>
+  <div class="b lt f1"><b>Plan d’apurement</b><br><small>Échéancier écrit, loyer courant repris</small><div class="lab" style="color:#2E6DB4">BONNE PRATIQUE</div></div><div class="arr">➜</div>
+  <div class="b no f1"><b>Échec</b><br><small>Décision du responsable : commandement de payer par commissaire de justice</small><div class="lab" style="color:#B3261E">CONTENTIEUX</div></div></div>
+ <div class="tag">Les jours J + 3 à J + 10 sont indicatifs : remplacez-les par le calendrier de relance de votre agence.</div>
+</div>
+
+<div class="fig" id="arbre">
+ <div class="b navy" style="text-align:center;font-size:19px"><b>Comment traiter cet impayé ?</b></div><div class="down">▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">1</span><b>Le solde débiteur est-il un impayé réel ?</b><br><small>Règlement reçu mais non saisi ou non affecté ? Double appel ? Rejet de prélèvement non comptabilisé ?</small></div><div class="arr">➜</div><div class="b ok f2"><b>NON : corriger l’écriture</b><br><small>Aucune relance. Fiche 07.</small></div></div>
+ <div class="down">OUI ▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">2</span><b>Le locataire a-t-il répondu à la relance et régularisé ?</b></div><div class="arr">➜</div><div class="b ok f2"><b>OUI : dossier clos</b><br><small>Confirmation de régularisation.</small></div></div>
+ <div class="down">NON ▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">3</span><b>Y a-t-il une garantie ?</b><br><small>Caution, Visale, assurance loyers impayés</small></div><div class="arr">➜</div><div class="b wa f2"><b>OUI : l’actionner dans ses délais</b><br><small>Mise en demeure sous 15 jours (Visale) ; délais du contrat d’assurance.</small></div></div>
+ <div class="down">▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">4</span><b>Le locataire perçoit-il une aide au logement ?</b></div><div class="arr">➜</div><div class="b no f2"><b>OUI : signalement obligatoire</b><br><small>À la CAF ou à la MSA, dans les 2 mois de l’impayé constitué.</small></div></div>
+ <div class="down">▼</div>
+ <div class="row"><div class="b lt f3"><span class="n">5</span><b>Le locataire propose-t-il un étalement réaliste ?</b></div><div class="arr">➜</div><div class="b ok f2"><b>OUI : plan d’apurement écrit</b><br><small>Validé par le responsable, suivi chaque mois.</small></div></div>
+ <div class="down">NON ▼</div>
+ <div class="b no" style="text-align:center"><b>Transmission au responsable</b> pour décision sur le contentieux (commandement de payer). Le comptable tient le décompte à jour ; il ne décide pas de la procédure.</div>
+</div>
+
+<div class="fig" id="contentieux">
+ <div class="row">
+  <div class="b navy f1"><span class="n">1</span><b>Commandement de payer</b><br><small>Commissaire de justice. Délai pour payer : 6 semaines (2 mois pour les baux antérieurs au 29 juillet 2023 non reconduits depuis).</small></div><div class="arr">➜</div>
+  <div class="b lt f1"><span class="n">2</span><b>Assignation</b><br><small>Juge des contentieux de la protection ; notifiée au préfet. Dette jusqu’à 5 000 € : démarche amiable préalable obligatoire.</small></div><div class="arr">➜</div>
+  <div class="b lt f1"><span class="n">3</span><b>Audience</b><br><small>Au moins 6 semaines après l’assignation. Diagnostic social et financier.</small></div></div>
+ <div class="down">▼</div>
+ <div class="row">
+  <div class="b ok f1"><span class="n">4a</span><b>Délais de paiement</b><br><small>Jusqu’à 3 ans, si le loyer courant est repris. Clause résolutoire suspendue.</small></div>
+  <div class="b no f1"><span class="n">4b</span><b>Résiliation, condamnation, expulsion</b><br><small>Indemnité d’occupation à la place du loyer.</small></div><div class="arr">➜</div>
+  <div class="b lt f1"><span class="n">5</span><b>Commandement de quitter les lieux</b><br><small>Délai de 2 mois ; délais de grâce possibles (1 mois à 1 an).</small></div><div class="arr">➜</div>
+  <div class="b wa f1"><span class="n">6</span><b>Expulsion</b><br><small>Par commissaire de justice seulement. Suspendue du 1ᵉʳ novembre au 31 mars (trêve hivernale).</small></div></div>
+ <div class="b gr" style="margin-top:10px"><small><b>Bail commercial :</b> commandement visant la clause résolutoire, délai d’un mois (code de commerce, art. L. 145-41). <b>Surendettement :</b> la recevabilité suspend les saisies, pas l’expulsion.</small></div>
+ <div class="tag">Bail d’habitation – source : Service-Public F31272 (6 août 2026), ANIL</div>
+</div>
+
+<div class="fig" id="compte">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <h3>Compte locataire – M. Paul EXEMPLE (fictif)</h3>
+ <table class="t"><tr><th>Date</th><th>Libellé</th><th class="r">Débit</th><th class="r">Crédit</th><th class="r">Solde</th></tr>
+ <tr><td>01/09/2026</td><td>Appel de septembre (loyer 820,00 + charges 90,00)</td><td class="r">910,00</td><td></td><td class="r">910,00</td></tr>
+ <tr><td>05/09/2026</td><td>Virement reçu</td><td></td><td class="r">910,00</td><td class="r">0,00</td></tr>
+ <tr><td>01/10/2026</td><td>Appel d’octobre</td><td class="r">910,00</td><td></td><td class="r">910,00</td></tr>
+ <tr><td>06/10/2026</td><td>Prélèvement</td><td></td><td class="r">910,00</td><td class="r">0,00</td></tr>
+ <tr><td>09/10/2026</td><td>Rejet du prélèvement du 06/10<span class="pin">1</span></td><td class="r">910,00</td><td></td><td class="r">910,00</td></tr>
+ <tr><td>01/11/2026</td><td>Appel de novembre</td><td class="r">910,00</td><td></td><td class="r">1 820,00<span class="pin">2</span></td></tr>
+ <tr><td>12/11/2026</td><td>Virement reçu (paiement partiel)<span class="pin">3</span></td><td></td><td class="r">500,00</td><td class="r">1 320,00</td></tr>
+ <tr><td>01/12/2026</td><td>Appel de décembre<span class="pin">4</span></td><td class="r">910,00</td><td></td><td class="r">2 230,00</td></tr>
+ <tr><td colspan="2"><b>Totaux et solde débiteur au 01/12/2026</b></td><td class="r"><b>4 550,00</b></td><td class="r"><b>2 320,00</b></td><td class="r"><b>2 230,00</b><span class="pin">5</span></td></tr></table></div>
+</div>
+
+<div class="fig" id="echeancier">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <h3>Plan d’apurement – dette de 1 320,00 € arrêtée au 15/11/2026<span class="pin">1</span></h3>
+ <table class="t"><tr><th>Échéance</th><th class="r">Loyer courant<span class="pin">2</span></th><th class="r">Mensualité du plan</th><th class="r">Total à payer</th><th class="r">Dette restante</th><th>Suivi</th></tr>
+ <tr><td>05/12/2026</td><td class="r">910,00</td><td class="r">220,00</td><td class="r">1 130,00</td><td class="r">1 100,00</td><td>☐ payé le …</td></tr>
+ <tr><td>05/01/2027</td><td class="r">910,00</td><td class="r">220,00</td><td class="r">1 130,00</td><td class="r">880,00</td><td>☐</td></tr>
+ <tr><td>05/02/2027</td><td class="r">910,00</td><td class="r">220,00</td><td class="r">1 130,00</td><td class="r">660,00</td><td>☐</td></tr>
+ <tr><td>05/03/2027</td><td class="r">910,00</td><td class="r">220,00</td><td class="r">1 130,00</td><td class="r">440,00</td><td>☐</td></tr>
+ <tr><td>05/04/2027</td><td class="r">910,00</td><td class="r">220,00</td><td class="r">1 130,00</td><td class="r">220,00</td><td>☐</td></tr>
+ <tr><td>05/05/2027</td><td class="r">910,00</td><td class="r">220,00<span class="pin">3</span></td><td class="r">1 130,00</td><td class="r">0,00</td><td>☐</td></tr></table>
+ <div style="margin-top:8px;font-size:14px">En cas de non-respect d’une échéance, la totalité de la dette redevient exigible.<span class="pin">4</span> · Fait en deux exemplaires, signés du locataire et du mandataire du bailleur.<span class="pin">5</span></div></div>
+</div>
+
+<div class="fig" id="flux">
+ <div class="row" style="align-items:center">
+  <div class="b no f1" style="text-align:center"><b>Locataire</b><br><small>ne paie pas le loyer</small></div><div class="arr">✘</div>
+  <div class="b lt f1" style="text-align:center"><b>Compte locataire</b><br><small>solde débiteur</small></div><div class="arr">➜</div>
+  <div class="b gr f1" style="text-align:center"><b>Compte propriétaire</b><br><small>seules les sommes encaissées sont reversées</small></div></div>
+ <div class="row" style="margin-top:14px;align-items:stretch">
+  <div class="b wa f1"><span class="n">1</span><b>Déclaration</b><br><small>L’agence déclare l’impayé au garant (Visale, assureur) avec les pièces.</small></div><div class="arr">➜</div>
+  <div class="b ok f1"><span class="n">2</span><b>Indemnité</b><br><small>Le garant paie. Visale : sous 5 jours ouvrés après validation de la quittance subrogative.</small></div><div class="arr">➜</div>
+  <div class="b lt f1"><span class="n">3</span><b>Encaissement</b><br><small>L’indemnité est encaissée pour le compte du propriétaire et identifiée comme telle.</small></div><div class="arr">➜</div>
+  <div class="b gr f1"><span class="n">4</span><b>Subrogation</b><br><small>Le garant devient créancier du locataire à la place du bailleur, pour ce qu’il a payé.</small></div></div>
+ <div class="b no" style="margin-top:12px"><span class="n">5</span><b>Si le locataire paie ensuite l’agence</b> une somme déjà indemnisée : elle revient au garant. Visale : à reverser sous 10 jours calendaires.</div>
+ <div class="tag">Schéma de principe. Les écritures dépendent du paramétrage de l’agence et du contrat.</div>
+</div>
+
+<div class="fig" id="courrier">
+ <div class="doc"><div class="stamp">EXEMPLE PÉDAGOGIQUE – DOCUMENT FICTIF</div>
+ <div class="row"><div class="f1"><b>Agence Exemple</b> (fictive)<br>1 rue du Modèle, 78000 Ville-Exemple<br>Carte professionnelle n° CPI 0000 0000 000 000 000<span class="pin">1</span></div><div class="f1" style="text-align:right">M. Paul EXEMPLE<br>3 rue Fictive, 78800 Houilles<br><br>Le 20 novembre 2026</div></div>
+ <p><b>Lettre recommandée avec demande d’avis de réception n° 1A 000 000 0000 0</b><span class="pin">2</span><br><b>Objet : mise en demeure de payer – bail du 1ᵉʳ septembre 2021</b></p>
+ <p>Monsieur,<br>Agissant pour le compte de votre bailleur, Mme Bailleur FICTIF, en vertu d’un mandat de gestion<span class="pin">3</span>, nous constatons que, malgré nos relances des 12 octobre et 3 novembre 2026<span class="pin">4</span>, votre compte reste débiteur de <b>1 320,00 €</b>, selon le décompte joint<span class="pin">5</span> : solde d’octobre 410,00 € et échéance de novembre 910,00 €.</p>
+ <p>Nous vous mettons en demeure de régler cette somme <b>sous huit jours</b><span class="pin">6</span> à compter de la réception de la présente. À défaut, nous serons contraints d’en informer les garants et de transmettre le dossier pour suites.<span class="pin">7</span> Nous restons à votre disposition pour étudier un échéancier.<span class="pin">8</span></p></div>
+</div>
+</body></html>
