@@ -143,7 +143,7 @@ function makeDoc(m, coverKids, tocKids, bodyKids) {
 // Génération en deux passes : la 2e renseigne les numéros de page du sommaire à partir du PDF de la 1re.
 async function build(m, coverFn, bodyFn, outBase) {
   const out = path.join(__dirname, '..', 'livrables'); const docx = path.join(out, outBase + '.docx'), pdf = path.join(out, outBase + '.pdf');
-  const once = async pages => { heads.length = 0; bmId = 0; listInstance = 0; figN = 0; const body = bodyFn(); const doc = makeDoc(m, coverFn(), [...sommaire(pages), br()], body);
+  const once = async pages => { heads.length = 0; bmId = 0; listInstance = 0; figN = 0; const body = bodyFn(); const doc = makeDoc(m, coverFn(), m.sansSommaire ? [] : [...sommaire(pages), br()], body);
     fs.writeFileSync(docx, await Packer.toBuffer(doc)); execFileSync('soffice', ['--headless', '--convert-to', 'pdf', '--outdir', out, docx], { stdio: 'ignore' }); };
   await once({});
   const n = parseInt(execFileSync('pdfinfo', [pdf]).toString().match(/Pages:\s+(\d+)/)[1]); const pages = {}; const norm = s => s.replace(/\s+/g, ' ').trim();
